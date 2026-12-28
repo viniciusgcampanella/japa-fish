@@ -119,5 +119,5 @@ $("#zap").href = $("#zapCapa").href = link(`Olá, ${LOJA.nome}! Vim pelo site.`)
 $("#contato").innerHTML = [
   `WhatsApp <a href="${$("#zap").href}" target="_blank" rel="noopener">${LOJA.whatsapp.replace(/^55(\d\d)(\d{5})(\d{4})$/, "($1) $2-$3")}</a>`,
   `Instagram <a href="https://instagram.com/${LOJA.instagram}" target="_blank" rel="noopener">@${LOJA.instagram}</a>`,
-  LOJA.cidade, LOJA.horario].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
+  LOJA.cidade, LOJA.horario, LOJA.cnpj && `CNPJ ${LOJA.cnpj}`].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
 listar(); pintar();

@@ -5,6 +5,7 @@ const LOJA = {
   instagram: "japafishsm",   // só o usuário, sem @
   cidade: "",                // ex.: "São Manuel, SP"
   horario: "",               // ex.: "Segunda a sábado, 9h às 18h"
+  cnpj: "35.231.541/0001-05",
 };
 
 // Iscas da marca. linha = fileira em que aparece; foto = embalagem; cor = fundo do painel.

@@ -147,3 +147,4 @@ footer .nota{margin-left:0}
 .ficha[open]{grid-template-columns:1fr}.ficha{max-height:92dvh}#fFoto,#fMarca .sem-foto{aspect-ratio:4/3}.ficha-texto{padding:22px 22px 26px}.ficha-texto .botao{width:100%}}
 ::view-transition-group(*){animation-duration:.35s}
 .topo{view-transition-name:topo}.zap{view-transition-name:zap}::view-transition-group(topo),::view-transition-group(zap){z-index:5}
+#contato{align-items:center}#contato span{min-height:44px;display:inline-flex;align-items:center;gap:.3em}
