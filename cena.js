@@ -45,10 +45,12 @@ const LEVE = (() => {
 const ficarLeve = () => document.documentElement.classList.add("leve");
 // 3D só quando o aparelho aguenta
 function anteninhaSimples() {
-  const r = $("#anteninha"), pintar = (g, i) => $$(`[${g}] button`, r).forEach((b, n) => b.setAttribute("aria-pressed", n === i)); let m = 1, c = 1;
-  const tudo = () => { pintar("data-modelos", m); pintar("data-cores", c); $("[data-escolha]", r).textContent = `${ANTENINHAS[m].nome}, cor ${CORES_EVA[c].nome.toLowerCase()}`; };
+  const r = $("#anteninha"), pintar = (g, i) => $$(`[${g}] button`, r).forEach((b, n) => b.setAttribute("aria-pressed", n === i)); let m = 1, c = 1, z = 1;
+  const tudo = () => { pintar("data-modelos", m); pintar("data-cores", c); pintar("data-micangas", z); $("[data-escolha]", r).textContent = `${ANTENINHAS[m].nome}, cor ${CORES_EVA[c].nome.toLowerCase()}, miçanga ${CORES_MICANGA[z].nome.toLowerCase()}`; };
   $("[data-modelos]", r).innerHTML = ANTENINHAS.map((a) => `<button>${a.nome}</button>`).join("");
   $("[data-cores]", r).innerHTML = CORES_EVA.map((a) => `<button style="--c:${a.cor}" aria-label="${a.nome}"></button>`).join("");
+  $("[data-micangas]", r).innerHTML = CORES_MICANGA.map((a) => `<button style="--c:${a.cor}" aria-label="${a.nome}" title="${a.nome}"></button>`).join("");
+  $$("[data-micangas] button", r).forEach((b, i) => (b.onclick = () => { z = i; tudo(); }));
   $$("[data-modelos] button", r).forEach((b, i) => (b.onclick = () => { m = i; tudo(); }));
   $$("[data-cores] button", r).forEach((b, i) => (b.onclick = () => { c = i; tudo(); }));
   $("[data-addant]", r).onclick = () => adicionar(`Anteninha ${$("[data-escolha]", r).textContent} (sob encomenda)`); tudo();

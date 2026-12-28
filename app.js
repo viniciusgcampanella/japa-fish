@@ -1,7 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto] })), ...PRODUTOS];
-// "Anteninha Em V, cor amarela (sob encomenda)" (montada no site) usa a foto e os dados de "Anteninha Barão"
+// "Anteninha Em V, cor amarela, miçanga vermelha (sob encomenda)" (montada no site) usa a foto e os dados de "Anteninha Barão"
 const achar = (nome) => TODOS.find((p) => p.nome === nome) || (/^Anteninha .+, cor /.test(nome) ? achar("Anteninha Barão") : undefined);
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const link = (t) => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;

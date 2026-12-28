@@ -34,8 +34,16 @@ export function boia() {
   return g;
 }
 
-// Anteninha: anzol + miçanga + EVA. g.pintar(cor) muda a cor do EVA.
-export function anteninha(tipo, cor) {
+// Gomos escuros da miçanga, multiplicados pela cor
+let _gomos;
+function gomos() {
+  if (_gomos) return _gomos;
+  const c = document.createElement("canvas"); c.width = 512; c.height = 8; const x = c.getContext("2d");
+  for (let i = 0; i < 512; i++) { const l = Math.round(255 * (.22 + .78 * Math.min(1, Math.abs(Math.sin(i / 512 * Math.PI * 16)) * 1.7))); x.fillStyle = `rgb(${l},${l},${l})`; x.fillRect(i, 0, 1, 8); }
+  _gomos = new T.CanvasTexture(c); _gomos.colorSpace = T.SRGBColorSpace; return _gomos;
+}
+// Anteninha: anzol + miçangas + EVA. g.pintar(cor) muda o EVA; g.pintarMicanga(cor), a miçanga da ponta.
+export function anteninha(tipo, cor, corMicanga) {
   const g = new T.Group(), aco = metal("#8f959e", .28), V = (x, y, z = 0) => new T.Vector3(x, y, z);
   const eva = new T.MeshStandardMaterial({ color: cor, roughness: .95, bumpMap: graos(), bumpScale: 3 });
   const curva = [V(0, 1.15), V(0, .7), V(0, .25), V(.02, -.1)];
@@ -48,10 +56,12 @@ export function anteninha(tipo, cor) {
   const olho = new T.Mesh(new T.TorusGeometry(.085, .03, 12, 28), aco); olho.position.y = 1.24; g.add(olho);
   const bola = (p, r, ey = 1) => { const m = new T.Mesh(new T.SphereGeometry(r, 48, 36), eva); m.position.copy(p); m.scale.y = ey; m.rotation.set(Math.random(), Math.random() * 6, 0); if (ey !== 1) m.rotation.set(0, 0, 0); g.add(m); };
   const micanga = (y, r = .13) => { const m = new T.Mesh(new T.TorusGeometry(r * .62, r * .45, 18, 32), new T.MeshPhysicalMaterial({ color: "#3a4a22", metalness: .5, roughness: .2, clearcoat: 1, iridescence: 1 })); m.rotation.x = Math.PI / 2; m.position.y = y; g.add(m); };
+  const conta = new T.Mesh(new T.SphereGeometry(.18, 48, 36), new T.MeshPhysicalMaterial({ color: corMicanga, map: gomos(), bumpMap: gomos(), bumpScale: 2, roughness: .35, clearcoat: .8, clearcoatRoughness: .2 }));
+  conta.position.set(.785, .06, 0); conta.rotation.z = .2; g.add(conta);
   if (tipo === "explosao") { bola(V(0, .62), .36, 1.25); micanga(.06); }
   if (tipo === "v") { bola(V(0, .92), .2); bola(V(0, .55), .2); micanga(.2, .16); for (const s of [-1, 1]) { g.add(cilindro(V(0, .2), V(-.32, -.02, s * .6), .02, aco)); bola(V(-.32, -.02, s * .62), .2); } }
   if (tipo === "x") { bola(V(0, .5), .19); micanga(.14); for (const s of [-1, 1]) for (const k of [-1, 1]) { const f = V(-.12, .5 + s * .34, k * .44); g.add(cilindro(V(0, .5), f, .018, aco)); bola(f, .19); } }
-  g.pintar = (h) => eva.color.set(h);
+  g.pintar = (h) => eva.color.set(h); g.pintarMicanga = (h) => conta.material.color.set(h);
   return g;
 }
 
@@ -62,7 +72,7 @@ export function visorAnteninha(canvas, { escuro = false } = {}) {
   const s = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 30); cam.position.set(0, .4, 6.4); cam.lookAt(0, .35, 0);
   s.environment = ambiente(r); s.environmentIntensity = .55;
   const luz = new T.DirectionalLight("#fff3dc", 2.1); luz.position.set(3, 4, 4); s.add(luz);
-  let obj, rot = -.6, vel = 0, inc = .1, arr = null, esc = 0, id = 0, ant = 0, vis = false, cor = CORES_EVA[1].cor;
+  let obj, rot = -.6, vel = 0, inc = .1, arr = null, esc = 0, id = 0, ant = 0, vis = false, cor = CORES_EVA[1].cor, mic = CORES_MICANGA[1].cor;
   const quadro = (t) => {
     id = 0; const dt = Math.min(.05, (t - ant) / 1000 || .016); ant = t;
     if (!arr) { vel *= Math.exp(-2.2 * dt); rot += (vel + .35) * dt; }
@@ -80,21 +90,25 @@ export function visorAnteninha(canvas, { escuro = false } = {}) {
   new ResizeObserver(medir).observe(canvas);
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; pedir(); }).observe(canvas);
   return { r, s, cam, quadro,
-    modelo(t) { if (obj) s.remove(obj); obj = anteninha(t, cor); s.add(obj); esc = 0; pedir(); },
-    cor(c) { cor = c; obj?.pintar(c); vel += 4; pedir(); } };
+    modelo(t) { if (obj) s.remove(obj); obj = anteninha(t, cor, mic); s.add(obj); esc = 0; pedir(); },
+    cor(c) { cor = c; obj?.pintar(c); vel += 4; pedir(); },
+    micanga(c) { mic = c; obj?.pintarMicanga(c); vel += 4; pedir(); } };
 }
 // Liga o visor aos botões de modelo e cor
 export function montarAnteninha(raiz, opts) {
-  const v = visorAnteninha($("canvas", raiz), opts); let m = ANTENINHAS[1], c = CORES_EVA[1];
+  const v = visorAnteninha($("canvas", raiz), opts); let m = ANTENINHAS[1], c = CORES_EVA[1], z = CORES_MICANGA[1];
   $("[data-modelos]", raiz).innerHTML = ANTENINHAS.map((a) => `<button>${a.nome}</button>`).join("");
   $("[data-cores]", raiz).innerHTML = CORES_EVA.map((a) => `<button style="--c:${a.cor}" aria-label="${a.nome}" title="${a.nome}"></button>`).join("");
+  $("[data-micangas]", raiz).innerHTML = CORES_MICANGA.map((a) => `<button style="--c:${a.cor}" aria-label="${a.nome}" title="${a.nome}"></button>`).join("");
   const pinta = () => {
     $$("[data-modelos] button", raiz).forEach((b, i) => b.setAttribute("aria-pressed", ANTENINHAS[i] === m));
     $$("[data-cores] button", raiz).forEach((b, i) => b.setAttribute("aria-pressed", CORES_EVA[i] === c));
-    $("[data-escolha]", raiz).textContent = `${m.nome}, cor ${c.nome.toLowerCase()}`;
+    $$("[data-micangas] button", raiz).forEach((b, i) => b.setAttribute("aria-pressed", CORES_MICANGA[i] === z));
+    $("[data-escolha]", raiz).textContent = `${m.nome}, cor ${c.nome.toLowerCase()}, miçanga ${z.nome.toLowerCase()}`;
   };
   $$("[data-modelos] button", raiz).forEach((b, i) => (b.onclick = () => { m = ANTENINHAS[i]; v.modelo(m.id); pinta(); }));
   $$("[data-cores] button", raiz).forEach((b, i) => (b.onclick = () => { c = CORES_EVA[i]; v.cor(c.cor); pinta(); }));
-  $("[data-addant]", raiz).onclick = () => adicionar(`Anteninha ${m.nome}, cor ${c.nome.toLowerCase()} (sob encomenda)`);
+  $$("[data-micangas] button", raiz).forEach((b, i) => (b.onclick = () => { z = CORES_MICANGA[i]; v.micanga(z.cor); pinta(); }));
+  $("[data-addant]", raiz).onclick = () => adicionar(`Anteninha ${$("[data-escolha]", raiz).textContent} (sob encomenda)`);
   v.modelo(m.id); pinta(); return v;
 }

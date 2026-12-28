@@ -72,9 +72,9 @@ a{color:var(--azul)}button,input{font:inherit;color:inherit}button{cursor:pointe
 .vazio{margin:28px 0}
 
 .antena{background:linear-gradient(120deg,#dcebf7,var(--claro));margin-top:40px}
-.antena .miolo{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.antena .miolo{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-block:40px}
 .visor canvas{display:block;width:100%;height:560px}.visor img{display:none;width:100%;border-radius:20px;margin:40px 0}
-.cores{display:flex;gap:16px;margin:24px 0 20px}.cores button{width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #8b98b0}.cores button[aria-pressed=true]{box-shadow:0 0 0 4px var(--claro),0 0 0 7px var(--marinho)}
+.rotulo{margin-top:20px;font-weight:600}.cores{display:flex;gap:16px;margin:14px 0 22px}.cores button{width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #8b98b0}.cores button[aria-pressed=true]{box-shadow:0 0 0 4px var(--claro),0 0 0 7px var(--marinho)}
 .escolhida{font-weight:700;margin-bottom:20px}
 .leve #agua,.leve .visor canvas,.leve .so3d{display:none}.leve .visor img{display:block}
 
@@ -124,7 +124,7 @@ html{scroll-padding-top:136px}.miolo{width:calc(100% - 32px)}
 .paineis{height:auto;margin:20px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;gap:12px}
 .painel,.painel.on{flex:0 0 80%;height:470px;scroll-snap-align:start}.abre{display:none}
 .painel h3,.painel.on h3{font-size:2.1rem;transform:none}.mais{grid-template-rows:1fr;opacity:1;visibility:visible}.mais p{width:auto}.conteudo{left:20px;right:20px;bottom:20px}.painel::after{background:linear-gradient(#0000 40%,var(--cor) 68%)}
-.antena .miolo{grid-template-columns:1fr;gap:0;padding-bottom:44px}.visor canvas{height:360px}.visor img{margin:28px 0}
+.antena .miolo{grid-template-columns:1fr;gap:0;padding-block:0 44px}.visor canvas{height:360px}.visor img{margin:28px 0}
 .categorias{grid-template-columns:repeat(3,1fr);gap:22px 12px;padding:28px 0 36px;font-size:1rem}.categorias img{width:92px}
 .bloco{padding-top:36px}
 .grade{grid-template-columns:1fr 1fr;gap:28px 14px;margin-top:20px}.cartao .botao{padding-inline:8px}.cartao h3{font-size:1.08rem}.preco{font-size:1rem}

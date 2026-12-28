@@ -40,6 +40,8 @@ const PRODUTOS = [
 // Montador de anteninha (id = desenho em 3D)
 const ANTENINHAS = [{ id: "explosao", nome: "Explosão" }, { id: "v", nome: "Em V" }, { id: "x", nome: "Em X" }];
 const CORES_EVA = [{ nome: "Ração", cor: "#8a5526" }, { nome: "Amarela", cor: "#f5d90f" }, { nome: "Laranja", cor: "#f0701a" }, { nome: "Branca", cor: "#f1efe6" }];
+// Miçanga da ponta do anzol
+const CORES_MICANGA = [{ nome: "Amadeirada", cor: "#c98a48" }, { nome: "Vermelha", cor: "#c4141c" }, { nome: "Preta", cor: "#2a1c17" }, { nome: "Branca", cor: "#f4f1ea" }];
 
 // Categorias: foto que aparece no círculo
 const CATEGORIAS = [
