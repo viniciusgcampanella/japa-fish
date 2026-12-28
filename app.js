@@ -1,17 +1,29 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto, i.detalhe].filter(Boolean) })), ...PRODUTOS];
-const achar = (nome) => TODOS.find((p) => p.nome === nome);
+// "Anteninha Em V, cor amarela" (montada no site) usa a foto e os dados de "Anteninha"
+const achar = (nome) => TODOS.find((p) => p.nome === nome) || (nome.startsWith("Anteninha ") ? achar("Anteninha") : undefined);
+const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// Movimento: respeita "reduzir animações" do aparelho, com botão no rodapé para ligar
+const REDUZ = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const MOV = !REDUZ || (() => { try { return localStorage.getItem("mov") === "1"; } catch { return false; } })();
+document.documentElement.classList.toggle("anima", MOV);
+$("#mov").hidden = !REDUZ; $("#mov").textContent = MOV ? "Parar animações" : "Ligar animações";
+$("#mov").onclick = () => { try { localStorage.setItem("mov", MOV ? "0" : "1"); } catch {} location.reload(); };
 const link = (t) => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
 const limpo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const preco = (p) => p.preco || "Consulte o preço";
 
 // ----- Vitrine -----
 const cartao = (p) => `<article class="cartao">
-  <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}"><img src="${p.isca && p.detalhe ? p.detalhe : p.fotos[0]}" alt="" loading="lazy">${p.isca && p.detalhe ? `<img class="pote" src="${p.foto}" alt="" loading="lazy">` : ""}</button>
+  <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}"><img src="${p.isca && p.detalhe ? p.detalhe : p.fotos[0]}" alt="" loading="lazy">${p.isca && p.detalhe ? `<img class="pote" src="${p.foto}" alt="" loading="lazy">` : p.fotos[1] ? `<img class="outra" src="${p.fotos[1]}" alt="" loading="lazy">` : ""}</button>
   <h3>${p.nome}</h3><p class="preco">${preco(p)}</p>
   <button class="botao" data-add="${p.nome}" aria-label="Adicionar ${p.nome}">Adicionar</button></article>`;
-$("#gradeIscas").innerHTML = TODOS.filter((p) => p.isca).map(cartao).join("");
+$("#paineis").innerHTML = ISCAS.map((i) => `<article class="painel" style="--cor:${i.cor}"><img class="ing" src="${i.detalhe || i.foto}" alt=""><img class="pote" src="${i.foto}" alt="Embalagem: ${i.nome}">
+  <button class="abre" aria-label="Mostrar ${i.nome}"></button><div class="conteudo"><h3>${i.curto}</h3><div class="mais"><div><p>${i.nome}. ${i.texto}</p><p class="valor">${preco(i)}</p><button class="botao" data-add="${i.nome}">Adicionar</button></div></div></div></article>`).join("");
+const paineis = $$(".painel"), abrirPainel = (n) => paineis.forEach((p, i) => { p.classList.toggle("on", i === n); $(".abre", p).setAttribute("aria-expanded", i === n); });
+paineis.forEach((p, i) => { $(".abre", p).onclick = () => abrirPainel(i); p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") abrirPainel(i); }); });
+abrirPainel(0);
 $("#categorias").innerHTML = CATEGORIAS.map((c, i) => `<a href="#${i ? "equipamentos" : "iscas"}" ${i ? `data-tipo="${c.nome}"` : ""}><img src="${c.foto}" alt="">${c.nome}</a>`).join("");
 $("#filtros").innerHTML = ["Todos", ...CATEGORIAS.slice(1).map((c) => c.nome)].map((t) => `<button data-tipo="${t}">${t}</button>`).join("");
 
@@ -23,6 +35,7 @@ function listar() {
   const r = q ? TODOS.filter(bate) : PRODUTOS.filter((p) => tipo === "Todos" || p.tipo === tipo);
   $("#equipamentos h2").textContent = q ? `Resultados para "${$("#busca").value.trim()}"` : "Equipamentos";
   $("#grade").innerHTML = r.map(cartao).join("");
+  $$("#grade .cartao").forEach((c, i) => c.style.viewTransitionName = `c${TODOS.indexOf(r[i])}`);
   $("#vazio").hidden = !!r.length;
   $("#perguntar").href = link(`Olá, ${LOJA.nome}! Vocês têm ${$("#busca").value.trim()}?`);
   $$("#filtros button").forEach((b) => b.setAttribute("aria-pressed", !q && b.dataset.tipo === tipo));
@@ -52,6 +65,7 @@ function adicionar(nome) {
   mudar(nome, 1);
   $("#aviso").innerHTML = `<span>${nome} no pedido</span><button data-abrir>Ver pedido</button>`;
   $("#aviso").classList.add("on");
+  if (MOV) $("#conta").animate([{ scale: 1 }, { scale: 1.6 }, { scale: 1 }], 350);
   clearTimeout(relogio); relogio = setTimeout(() => $("#aviso").classList.remove("on"), 4000);
 }
 
@@ -79,7 +93,7 @@ document.addEventListener("click", (e) => {
   if (d.add) adicionar(d.add);
   if (d.ver) ver(d.ver);
   if (d.foto) verFoto(+d.foto);
-  if (d.tipo) { tipo = d.tipo; $("#busca").value = ""; listar(); }
+  if (d.tipo) { tipo = d.tipo; $("#busca").value = ""; MOV && document.startViewTransition ? document.startViewTransition(listar) : listar(); }
   if (d.n) { const { n, d: passo } = d; mudar(n, +passo); ($(`#lista [data-n="${n}"][data-d="${passo}"]`) || $("#pedido .fechar")).focus(); }
   if ("fecha" in d) b.closest("dialog").close();
   if ("abrir" in d) $("#pedido").showModal();

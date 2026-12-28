@@ -1,0 +1,97 @@
+// Objetos 3D: boia, anteninhas, pote de beijinho e barra de geleia.
+import * as T from "./lib/three.module.min.js";
+import { RoomEnvironment } from "./lib/RoomEnvironment.js";
+export { T };
+
+const tela = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h); return c; };
+let grao;
+export function graos() { // relevo de EVA / massa de coco
+  if (grao) return grao;
+  grao = new T.CanvasTexture(tela(256, 256, (c, w, h) => {
+    c.fillStyle = "#808080"; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5200; i++) { const v = 60 + Math.random() * 150 | 0; c.fillStyle = `rgba(${v},${v},${v},.55)`; c.beginPath(); c.arc(Math.random() * w, Math.random() * h, .8 + Math.random() * 2.2, 0, 7); c.fill(); }
+  }));
+  grao.wrapS = grao.wrapT = T.RepeatWrapping; grao.repeat.set(3, 2);
+  return grao;
+}
+export function ambiente(r) { const p = new T.PMREMGenerator(r), e = p.fromScene(new RoomEnvironment(), .04).texture; p.dispose(); return e; }
+const metal = (cor = "#c9ced6", rough = .22) => new T.MeshStandardMaterial({ color: cor, metalness: 1, roughness: rough });
+const lathe = (pts, mat, seg = 64) => new T.Mesh(new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), seg), mat);
+const arco = (r, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [Math.max(0, Math.cos(t) * r), Math.sin(t) * r]; });
+const cilindro = (a, b, r, mat) => { const d = b.clone().sub(a), m = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 12), mat); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return m; };
+
+// Boia de plástico brilhante, raio 1
+export function boia() {
+  const g = new T.Group(), H = Math.PI / 2;
+  const p = (cor) => new T.MeshPhysicalMaterial({ color: cor, roughness: .32, clearcoat: 1, clearcoatRoughness: .08 });
+  g.add(lathe(arco(1, .05, H), p("#c4140f")), lathe([[0, -1], ...arco(1, -H, -.05)], p("#eceae2")));
+  g.add(lathe([[.998, -.05], [1.02, -.035], [1.02, .035], [.998, .05]], p("#1a1a1c")));
+  g.add(lathe([[0, 1.62], [.1, 1.6], [.13, 1.52], [.13, 1.02], [.24, .96]], p("#d8d5cc"), 32), lathe([[.24, -.96], [.12, -1.04], [.12, -1.4], [0, -1.42]], p("#c4140f"), 32));
+  const a = new T.Mesh(new T.TorusGeometry(.09, .022, 10, 24), metal()); a.position.y = 1.68; g.add(a);
+  return g;
+}
+
+// Anteninha: anzol + miçanga + EVA. g.pintar(cor) muda a cor do EVA.
+export function anteninha(tipo, cor) {
+  const g = new T.Group(), aco = metal("#8f959e", .28), V = (x, y, z = 0) => new T.Vector3(x, y, z);
+  const eva = new T.MeshStandardMaterial({ color: cor, roughness: .95, bumpMap: graos(), bumpScale: 3 });
+  const curva = [V(0, 1.15), V(0, .7), V(0, .25), V(.02, -.1)];
+  for (let i = 1; i <= 8; i++) { const a = Math.PI + Math.PI * i / 8; curva.push(V(.42 + Math.cos(a) * .4, -.18 + Math.sin(a) * .42)); }
+  curva.push(V(.8, .02), V(.76, .16));
+  const c = new T.CatmullRomCurve3(curva);
+  g.add(new T.Mesh(new T.TubeGeometry(c, 120, .035, 14), aco));
+  const ponta = new T.Mesh(new T.ConeGeometry(.036, .2, 14), aco); ponta.position.set(.742, .25, 0); ponta.rotation.z = .2; g.add(ponta);
+  const farpa = new T.Mesh(new T.ConeGeometry(.02, .15, 10), aco); farpa.position.set(.7, .1, 0); farpa.rotation.z = 2.6; g.add(farpa);
+  const olho = new T.Mesh(new T.TorusGeometry(.085, .03, 12, 28), aco); olho.position.y = 1.24; g.add(olho);
+  const bola = (p, r, ey = 1) => { const m = new T.Mesh(new T.SphereGeometry(r, 48, 36), eva); m.position.copy(p); m.scale.y = ey; m.rotation.set(Math.random(), Math.random() * 6, 0); if (ey !== 1) m.rotation.set(0, 0, 0); g.add(m); };
+  const micanga = (y, r = .13) => { const m = new T.Mesh(new T.TorusGeometry(r * .62, r * .45, 18, 32), new T.MeshPhysicalMaterial({ color: "#3a4a22", metalness: .5, roughness: .2, clearcoat: 1, iridescence: 1 })); m.rotation.x = Math.PI / 2; m.position.y = y; g.add(m); };
+  if (tipo === "explosao") { bola(V(0, .62), .36, 1.25); micanga(.06); }
+  if (tipo === "v") { bola(V(0, .92), .2); bola(V(0, .55), .2); micanga(.2, .16); for (const s of [-1, 1]) { g.add(cilindro(V(0, .2), V(-.32, -.02, s * .6), .02, aco)); bola(V(-.32, -.02, s * .62), .2); } }
+  if (tipo === "x") { bola(V(0, .5), .19); micanga(.14); for (const s of [-1, 1]) for (const k of [-1, 1]) { const f = V(-.12, .5 + s * .34, k * .44); g.add(cilindro(V(0, .5), f, .018, aco)); bola(f, .19); } }
+  g.pintar = (h) => eva.color.set(h);
+  return g;
+}
+
+// Visor giratório de um objeto: arrastar roda, trocar anima
+export function visorAnteninha(canvas, { escuro = false } = {}) {
+  const r = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = escuro ? 1.1 : 1.25;
+  const s = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 30); cam.position.set(0, .4, 6.4); cam.lookAt(0, .35, 0);
+  s.environment = ambiente(r); s.environmentIntensity = .55;
+  const luz = new T.DirectionalLight("#fff3dc", 2.1); luz.position.set(3, 4, 4); s.add(luz);
+  let obj, rot = -.6, vel = 0, inc = .1, arr = null, esc = 0, id = 0, ant = 0, vis = false, cor = CORES_EVA[1].cor;
+  const quadro = (t) => {
+    id = 0; const dt = Math.min(.05, (t - ant) / 1000 || .016); ant = t;
+    if (!arr) { vel *= Math.exp(-2.2 * dt); rot += (vel + (MOV ? .35 : 0)) * dt; }
+    esc += (1 - esc) * Math.min(1, dt * 9);
+    if (obj) { obj.rotation.set(inc, rot + (1 - esc) * 4, 0); obj.scale.setScalar(Math.max(.01, esc)); }
+    r.render(s, cam);
+    if (vis && (MOV || arr || Math.abs(vel) > .02 || esc < .995)) pedir();
+  };
+  const pedir = () => { if (!id && vis) id = requestAnimationFrame(quadro); };
+  const medir = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < h ? 5.6 * Math.min(1.5, h / w) : 5.6; cam.updateProjectionMatrix(); pedir(); };
+  canvas.style.touchAction = "pan-y"; canvas.style.cursor = "grab";
+  canvas.addEventListener("pointerdown", (e) => { arr = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); pedir(); });
+  canvas.addEventListener("pointermove", (e) => { if (!arr) return; const dx = e.clientX - arr.x; rot += dx * .011; vel = dx * .5; inc = limitar(inc + (e.clientY - arr.y) * .006, -.7, .9); arr = { x: e.clientX, y: e.clientY }; pedir(); });
+  for (const ev of ["pointerup", "pointercancel"]) canvas.addEventListener(ev, () => { arr = null; pedir(); });
+  new ResizeObserver(medir).observe(canvas);
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; pedir(); }).observe(canvas);
+  return { r, s, cam, quadro,
+    modelo(t) { if (obj) s.remove(obj); obj = anteninha(t, cor); s.add(obj); esc = MOV ? 0 : 1; pedir(); },
+    cor(c) { cor = c; obj?.pintar(c); vel += MOV ? 4 : 0; pedir(); } };
+}
+// Liga o visor aos botões de modelo e cor
+export function montarAnteninha(raiz, opts) {
+  const v = visorAnteninha($("canvas", raiz), opts); let m = ANTENINHAS[1], c = CORES_EVA[1];
+  $("[data-modelos]", raiz).innerHTML = ANTENINHAS.map((a) => `<button>${a.nome}</button>`).join("");
+  $("[data-cores]", raiz).innerHTML = CORES_EVA.map((a) => `<button style="--c:${a.cor}" aria-label="${a.nome}" title="${a.nome}"></button>`).join("");
+  const pinta = () => {
+    $$("[data-modelos] button", raiz).forEach((b, i) => b.setAttribute("aria-pressed", ANTENINHAS[i] === m));
+    $$("[data-cores] button", raiz).forEach((b, i) => b.setAttribute("aria-pressed", CORES_EVA[i] === c));
+    $("[data-escolha]", raiz).textContent = `${m.nome}, cor ${c.nome.toLowerCase()}`;
+  };
+  $$("[data-modelos] button", raiz).forEach((b, i) => (b.onclick = () => { m = ANTENINHAS[i]; v.modelo(m.id); pinta(); }));
+  $$("[data-cores] button", raiz).forEach((b, i) => (b.onclick = () => { c = CORES_EVA[i]; v.cor(c.cor); pinta(); }));
+  $("[data-addant]", raiz).onclick = () => adicionar(`Anteninha ${m.nome}, cor ${c.nome.toLowerCase()}`, 1, "img/fotos/anteninha-1.webp");
+  v.modelo(m.id); pinta(); return v;
+}
