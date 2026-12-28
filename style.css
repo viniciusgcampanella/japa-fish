@@ -64,6 +64,8 @@ a{color:var(--azul)}button,input{font:inherit;color:inherit}button{cursor:pointe
 .foto:hover img:first-child{transform:scale(1.04)}
 .foto .outra{position:absolute;inset:0;opacity:0;transition:opacity .35s}@media(hover:hover){.foto:hover .outra{opacity:1}}
 .foto .pote{position:absolute;right:10px;bottom:10px;width:42%;height:auto;aspect-ratio:4/5;border-radius:10px;border:3px solid #fff}
+.foto,#lista img{box-shadow:inset 0 0 0 1px var(--linha)}.foto img,#lista img{mix-blend-mode:multiply}.foto .pote{mix-blend-mode:normal}.foto .outra{mix-blend-mode:normal}
+.sem-foto{display:grid;place-items:center;width:100%;height:100%;aspect-ratio:1;background:#0b1a5e;color:#fff;font-size:clamp(1.7rem,3.4vw,2.7rem);font-stretch:112%}#lista .sem-foto{width:64px;height:64px;border-radius:10px;font-size:.95rem}#fMarca{height:100%}#fMarca:empty{display:none}#fMarca .sem-foto{font-size:3rem}
 .preco{color:var(--cinza);margin:4px 0 14px}.cartao .botao{margin-top:auto;width:100%}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .filtros button{min-height:46px;padding:0 18px;border:1px solid #b9c6d6;border-radius:10px;background:#fff;font-weight:600}
@@ -128,7 +130,7 @@ html{scroll-padding-top:136px}.miolo{width:calc(100% - 32px)}
 .filtros{gap:8px}.filtros button{padding:0 14px;font-size:1.02rem}
 .comprar{grid-template-columns:1fr;padding-bottom:48px}.comprar img{height:340px}
 footer .nota{margin-left:0}.zap{right:16px;bottom:16px}
-.ficha[open]{grid-template-columns:1fr}.ficha{max-height:92dvh}#fFoto{aspect-ratio:4/3}.ficha-texto{padding:22px 22px 26px}.ficha-texto .botao{width:100%}}
+.ficha[open]{grid-template-columns:1fr}.ficha{max-height:92dvh}#fFoto,#fMarca .sem-foto{aspect-ratio:4/3}.ficha-texto{padding:22px 22px 26px}.ficha-texto .botao{width:100%}}
 html:not(.anima) :is(.painel,.painel *,.foto img){transition:none}
 ::view-transition-group(*){animation-duration:.35s}
 .topo{view-transition-name:topo}.zap{view-transition-name:zap}::view-transition-group(topo),::view-transition-group(zap){z-index:5}

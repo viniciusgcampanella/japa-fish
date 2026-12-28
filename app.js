@@ -1,8 +1,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto, i.detalhe].filter(Boolean) })), ...PRODUTOS];
-// "Anteninha Em V, cor amarela" (montada no site) usa a foto e os dados de "Anteninha"
-const achar = (nome) => TODOS.find((p) => p.nome === nome) || (nome.startsWith("Anteninha ") ? achar("Anteninha") : undefined);
+// "Anteninha Em V, cor amarela" (montada no site) usa a foto e os dados de "Anteninha Barão"
+const achar = (nome) => TODOS.find((p) => p.nome === nome) || (/^Anteninha .+, cor /.test(nome) ? achar("Anteninha Barão") : undefined);
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Movimento: respeita "reduzir animações" do aparelho, com botão no rodapé para ligar
 const REDUZ = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -15,8 +15,9 @@ const limpo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerC
 const preco = (p) => p.preco || "Consulte o preço";
 
 // ----- Vitrine -----
+const semFoto = (p) => `<span class="sem-foto"><b>${p.marca || LOJA.nome}</b></span>`;
 const cartao = (p) => `<article class="cartao">
-  <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}"><img src="${p.isca && p.detalhe ? p.detalhe : p.fotos[0]}" alt="" loading="lazy">${p.isca && p.detalhe ? `<img class="pote" src="${p.foto}" alt="" loading="lazy">` : p.fotos[1] ? `<img class="outra" src="${p.fotos[1]}" alt="" loading="lazy">` : ""}</button>
+  <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}">${p.fotos[0] ? `<img src="${p.isca && p.detalhe ? p.detalhe : p.fotos[0]}" alt="" loading="lazy">` : semFoto(p)}${p.isca && p.detalhe ? `<img class="pote" src="${p.foto}" alt="" loading="lazy">` : p.fotos[1] ? `<img class="outra" src="${p.fotos[1]}" alt="" loading="lazy">` : ""}</button>
   <h3>${p.nome}</h3><p class="preco">${preco(p)}</p>
   <button class="botao" data-add="${p.nome}" aria-label="Adicionar ${p.nome}">Adicionar</button></article>`;
 $("#paineis").innerHTML = ISCAS.map((i) => `<article class="painel" style="--cor:${i.cor}"><img class="ing" src="${i.detalhe || i.foto}" alt=""><img class="pote" src="${i.foto}" alt="Embalagem: ${i.nome}">
@@ -49,7 +50,7 @@ try { pedido = new Map(JSON.parse(localStorage.getItem("pedido3") || "[]").filte
 function pintar() {
   const total = [...pedido.values()].reduce((a, b) => a + b, 0);
   $("#conta").textContent = total;
-  $("#lista").innerHTML = [...pedido].map(([n, q]) => `<li><img src="${achar(n).fotos[0]}" alt=""><span>${n}</span><span class="qtd"><button data-n="${n}" data-d="-1" aria-label="Diminuir ${n}">−</button><b>${q}</b><button data-n="${n}" data-d="1" aria-label="Aumentar ${n}">+</button></span></li>`).join("");
+  $("#lista").innerHTML = [...pedido].map(([n, q]) => `<li>${achar(n).fotos[0] ? `<img src="${achar(n).fotos[0]}" alt="">` : semFoto(achar(n))}<span>${n}</span><span class="qtd"><button data-n="${n}" data-d="-1" aria-label="Diminuir ${n}">−</button><b>${q}</b><button data-n="${n}" data-d="1" aria-label="Aumentar ${n}">+</button></span></li>`).join("");
   $("#lista").hidden = $("#enviar").hidden = !total;
   $("#semItens").hidden = !!total;
   $("#enviar").href = link(`Olá, ${LOJA.nome}! Quero fazer este pedido:\n\n${[...pedido].map(([n, q]) => `${q}x ${n}`).join("\n")}\n\nPode me passar o valor e a entrega?`);
@@ -78,7 +79,9 @@ function verFoto(i) {
 function ver(nome) {
   aberto = achar(nome);
   $("#fMini").innerHTML = aberto.fotos.length > 1 ? aberto.fotos.map((f, i) => `<button data-foto="${i}" aria-label="Foto ${i + 1}"><img src="${f}" alt=""></button>`).join("") : "";
-  verFoto(0);
+  $("#fFoto").hidden = !aberto.fotos.length; $("#fMarca").innerHTML = aberto.fotos.length ? "" : semFoto(aberto);
+  if (aberto.fotos.length) verFoto(0);
+  $("#fSite").hidden = !aberto.site; $("#fSite").href = aberto.site || "#"; $("#fSite").textContent = `Ver fotos no site da ${aberto.marca}`;
   $("#fNome").textContent = nome; $("#fTexto").textContent = aberto.texto; $("#fPreco").textContent = preco(aberto);
   $("#ficha").showModal();
 }
