@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japa Fish | Beijinhos e artigos para pesca</title>
+<meta name="description" content="Beijinhos, iscas e artigos para pesca. Monte seu pedido e envie pelo WhatsApp.">
+<!-- Demonstração: apague a linha abaixo quando o site for oficial -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9eefa">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Bevan:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#inicio">Japa Fish</a>
+  <nav aria-label="Principal">
+    <a href="#beijinhos">Beijinhos</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#pedir">Como pedir</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-texto">
+    <h1>Beijinho na linha, bora pescar.</h1>
+    <p>Beijinhos, iscas e artigos para pesca. Escolha o que precisa e mande o pedido pronto no WhatsApp.</p>
+    <a class="botao" href="#beijinhos">Montar meu pedido</a>
+  </div>
+  <div class="agua" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30Q90 0 180 30T360 30T540 30T720 30T900 30T1080 30T1260 30T1440 30V60H0Z"/></svg>
+  </div>
+  <img class="logo" src="img/logo.webp" width="520" height="567" alt="Logo Japa Fish, beijinhos para pesca, com um tambaqui">
+</section>
+
+<section class="beijinhos" id="beijinhos">
+  <div class="miolo">
+    <h2>Beijinhos para pesca</h2>
+    <p>A especialidade da casa. Toque nas cores que quer levar.</p>
+    <div class="cores" id="cores"></div>
+  </div>
+</section>
+
+<section class="produtos" id="produtos">
+  <div class="miolo">
+    <h2>Complete a caixa de pesca</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<section class="pedir" id="pedir">
+  <div class="miolo">
+    <h2>Como pedir</h2>
+    <ol>
+      <li><strong>Escolha</strong> Adicione as cores e os produtos ao pedido.</li>
+      <li><strong>Envie</strong> O WhatsApp abre com a lista já escrita.</li>
+      <li><strong>Combine</strong> Preço, pagamento e entrega são acertados na conversa.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="miolo">
+    <div>
+      <h2>Fique sabendo das novidades</h2>
+      <p>Peça para receber avisos de promoções e produtos novos.</p>
+    </div>
+    <a class="botao" id="avisos" target="_blank" rel="noopener">Quero receber avisos</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <span class="marca">Japa Fish</span>
+    <p id="contato"></p>
+    <p class="nota">Site de demonstração. Produtos e cores são exemplos.</p>
+  </div>
+</footer>
+
+<button class="barra" id="barra" hidden></button>
+
+<dialog id="pedido" aria-labelledby="tit">
+  <div class="cab"><h2 id="tit">Seu pedido</h2><button class="fechar" id="fechar" aria-label="Fechar pedido">×</button></div>
+  <ul id="lista"></ul>
+  <a class="botao zap" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+</dialog>
+
+<script src="produtos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
