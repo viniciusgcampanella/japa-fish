@@ -1,61 +1,138 @@
 const $ = (id) => document.getElementById(id);
-const DESENHOS = {
-  massa: '<path class="c" d="M25 22h50l6 66H19z"/><path class="b" d="M29 44h42v26H29z"/><path d="M25 32h50"/>',
-  anteninha: '<path d="M50 8v30M50 66v26"/><circle class="a" cx="50" cy="52" r="14"/><circle class="c" cx="50" cy="12" r="5"/>',
-  boia: '<path d="M50 6v18M50 80v14"/><ellipse class="b" cx="50" cy="52" rx="24" ry="28"/><path class="a" d="M26 52a24 28 0 0 1 48 0z"/>',
-  anzol: '<circle cx="62" cy="14" r="7"/><path d="M62 21v42a20 20 0 0 1-40 0V50l12 12"/>',
-  linha: '<path class="c" d="M28 24h44v52H28z"/><path d="M28 37h44M28 50h44M28 63h44"/><path class="b" d="M20 14h60v10H20zM20 76h60v10H20z"/><path d="M72 58q18 4 16 34"/>',
-  alicate: '<path class="b" d="M46 46 38 10q-12 12-4 36zM54 46l8-36q12 12 4 36z"/><path class="c" d="M44 52q-22 14-18 40h10q0-22 18-34zM56 52q22 14 18 40H64q0-22-18-34z"/><circle class="a" cx="50" cy="50" r="7"/>',
-};
-const pedido = new Map(); // nome -> quantidade
+const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Cada sabor vira um item do pedido, com a foto da embalagem da sua linha
+const SABORES = LINHAS.flatMap((l) => l.sabores.map((s) => ({ ...s, foto: l.foto, linha: l })));
+const TODOS = [...SABORES, ...PRODUTOS];
+const achar = (nome) => TODOS.find((p) => p.nome === nome);
 
+// Desenho usado enquanto não há foto
+const DESENHO = `<svg viewBox="0 0 400 300" aria-hidden="true"><path d="M200 0v92" stroke="#0b1a5e" stroke-width="3"/>
+<path d="M200 92v92a38 38 0 0 1-76 0v-14l20 20" fill="none" stroke="#0b1a5e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#0b1a5e" stroke-width="5"><path d="M200 118l62-34M200 118l62 40"/><g fill="#ffd21f"><circle cx="200" cy="118" r="24"/><circle cx="270" cy="80" r="24"/><circle cx="270" cy="162" r="24"/></g></g></svg>`;
+const foto = (p, selo) => p.foto ? `<img src="${p.foto}" alt="${p.nome}" loading="lazy">` : DESENHO + (selo ? "<small>Foto em breve</small>" : "");
+
+// ----- Pedido (fica salvo no aparelho) -----
+let pedido = new Map();
+try { pedido = new Map(JSON.parse(localStorage.getItem("pedido") || "[]").filter(([n]) => achar(n))); } catch {}
 const link = (texto) => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(texto)}`;
-const nomeCor = (c) => `Beijinho ${c.nome.toLowerCase()}`;
 
 function mudar(nome, delta) {
   const q = (pedido.get(nome) || 0) + delta;
   q > 0 ? pedido.set(nome, q) : pedido.delete(nome);
+  try { localStorage.setItem("pedido", JSON.stringify([...pedido])); } catch {}
   atualizar();
 }
-
 function atualizar() {
   const total = [...pedido.values()].reduce((a, b) => a + b, 0);
-  $("barra").hidden = !total;
-  $("barra").textContent = `Ver pedido (${total} ${total === 1 ? "item" : "itens"})`;
-  document.querySelectorAll(".cor").forEach((b) => {
-    const q = pedido.get(b.dataset.nome);
-    b.setAttribute("aria-pressed", !!q);
-    b.querySelector("small").textContent = q ? `${q} no pedido` : "Adicionar";
-  });
-  document.querySelectorAll(".add").forEach((b) => {
-    const q = pedido.get(b.dataset.nome);
-    b.textContent = q ? `Adicionar (${q})` : "Adicionar";
-  });
-  $("lista").innerHTML = [...pedido].map(([n, q]) => `<li><span>${n}</span><span class="qtd">
+  $("conta").textContent = total;
+  $("lista").innerHTML = [...pedido].map(([n, q]) => `<li><span class="figura">${foto(achar(n))}</span><span>${n}</span><span class="qtd">
     <button data-nome="${n}" data-d="-1" aria-label="Diminuir ${n}">−</button><b>${q}</b>
     <button data-nome="${n}" data-d="1" aria-label="Aumentar ${n}">+</button></span></li>`).join("");
-  $("enviar").href = link(`Olá, Japa Fish! Quero fazer este pedido:\n\n${[...pedido].map(([n, q]) => `${q}x ${n}`).join("\n")}\n\nPode me passar o valor e a entrega?`);
-  if (!total && $("pedido").open) $("pedido").close();
+  $("lista").hidden = $("enviar").hidden = !total;
+  $("semItens").hidden = !!total;
+  $("enviar").href = link(`Olá, ${LOJA.nome}! Quero fazer este pedido:\n\n${[...pedido].map(([n, q]) => `${q}x ${n}`).join("\n")}\n\nPode me passar o valor e a entrega?`);
+}
+// Adiciona e faz a foto voar até o botão do pedido
+function adicionar(nome, q, origem) {
+  mudar(nome, q);
+  const p = achar(nome), b = $("abrir");
+  const pular = () => { b.classList.remove("pulo"); void b.offsetWidth; b.classList.add("pulo"); };
+  if (calmo || !origem) return pular();
+  const a = origem.getBoundingClientRect(), z = b.getBoundingClientRect();
+  const v = document.createElement(p.foto ? "img" : "i");
+  if (p.foto) v.src = p.foto;
+  v.className = "voa";
+  document.body.append(v);
+  const x0 = a.left + a.width / 2 - 36, y0 = a.top + a.height / 2 - 36, x1 = z.right - 56, y1 = z.top - 14;
+  v.animate([{ transform: `translate(${x0}px,${y0}px)` }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 40}px) scale(.8)`, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.25)` }],
+    { duration: 650, easing: "ease-in-out", fill: "both" }).onfinish = () => { v.remove(); pular(); };
+  v.style.left = v.style.top = 0;
 }
 
-function mostrar(tipo) {
-  $("grade").innerHTML = PRODUTOS.filter((p) => tipo === "Todos" || p.tipo === tipo).map((p) => `<article class="item">
-    <div class="figura">${p.foto ? `<img src="${p.foto}" alt="${p.nome}" loading="lazy">` : `<svg viewBox="0 0 100 100" aria-hidden="true">${DESENHOS[p.desenho]}</svg>`}</div>
-    <h3>${p.nome}</h3><div class="linha"><span>${p.preco || "Preço no WhatsApp"}</span>
-    <button class="add" data-nome="${p.nome}" aria-label="Adicionar ${p.nome}">Adicionar</button></div></article>`).join("");
-  document.querySelectorAll("#filtros button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === tipo));
-  atualizar();
+// ----- Sabores -----
+let sabor, qtd = 1;
+$("palco").innerHTML = LINHAS.map((l) => `<img class="pacote" src="${l.foto}" alt="${l.linha} Japa Fish">`).join("") +
+  SABORES.map((s) => s.detalhe ? `<img class="detalhe" src="${s.detalhe}" alt="">` : "<i></i>").join("");
+$("linhas").innerHTML = LINHAS.map((l) => `<button>${l.linha}</button>`).join("");
+[...$("linhas").children].forEach((b, i) => (b.onclick = () => escolher(SABORES.find((s) => s.linha === LINHAS[i]))));
+function escolher(s) {
+  const l = s.linha, n = LINHAS.length;
+  if (!sabor || sabor.linha !== l) {
+    const daLinha = SABORES.filter((x) => x.linha === l);
+    $("sabores").innerHTML = daLinha.map((x) => `<button>${x.sabor}</button>`).join("");
+    [...$("sabores").children].forEach((b, i) => (b.onclick = () => escolher(daLinha[i])));
+    $("notaLinha").textContent = l.nota;
+    $("outros").href = link(`Olá, ${LOJA.nome}! Quais sabores de ${l.linha.toLowerCase()} vocês têm hoje?`);
+  }
+  sabor = s;
+  [...$("palco").children].forEach((el, i) => {
+    const on = i < n ? LINHAS[i] === l : SABORES[i - n] === s;
+    el.classList.toggle("on", on); el.setAttribute("aria-hidden", !on);
+  });
+  [...$("linhas").children].forEach((b, i) => b.setAttribute("aria-pressed", LINHAS[i] === l));
+  [...$("sabores").children].forEach((b) => b.setAttribute("aria-pressed", b.textContent === s.sabor));
+  $("beijinhos").style.setProperty("--sabor", s.cor);
+  mudarQtd(1);
 }
+function mudarQtd(n) {
+  qtd = Math.max(1, n);
+  $("qtd").textContent = qtd;
+  $("addSabor").textContent = `Adicionar ${qtd} ao pedido`;
+}
+$("mais").onclick = () => mudarQtd(qtd + 1);
+$("menos").onclick = () => mudarQtd(qtd - 1);
+$("addSabor").onclick = () => { adicionar(sabor.nome, qtd, $("palco")); mudarQtd(1); };
 
-$("cores").innerHTML = CORES.map((c) => `<button class="cor" data-nome="${nomeCor(c)}" style="--c:${c.hex}"><i></i>${c.nome}<small></small></button>`).join("");
+// ----- Catálogo -----
+let tipo = "Todos";
+const limpo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function mostrar() {
+  const t = limpo($("busca").value.trim());
+  const achados = PRODUTOS.filter((p) => (tipo === "Todos" || p.tipo === tipo) && limpo(p.nome + " " + p.tipo + " " + p.texto).includes(t));
+  $("grade").innerHTML = achados.map((p) => `<article class="item" style="view-transition-name:p${PRODUTOS.indexOf(p)}">
+    <button class="figura" data-ver="${p.nome}" aria-label="Ver detalhes: ${p.nome}">${foto(p, true)}</button>
+    <h3>${p.nome}</h3><div class="linha"><span>${p.preco || "Consulte o preço"}</span>
+    <button class="add" data-add="${p.nome}" aria-label="Adicionar ${p.nome}">Adicionar</button></div></article>`).join("");
+  $("vazio").hidden = achados.length > 0;
+  $("perguntar").href = link(`Olá, ${LOJA.nome}! Vocês têm ${$("busca").value.trim()}?`);
+  [...$("filtros").children].forEach((b) => b.setAttribute("aria-pressed", b.textContent === tipo));
+}
+const trocar = () => (document.startViewTransition && !calmo ? document.startViewTransition(mostrar) : mostrar());
 $("filtros").innerHTML = ["Todos", ...new Set(PRODUTOS.map((p) => p.tipo))].map((t) => `<button>${t}</button>`).join("");
-$("avisos").href = link("Olá, Japa Fish! Quero receber avisos de promoções e novidades.");
+$("filtros").onclick = (e) => { if (e.target.matches("button")) { tipo = e.target.textContent; trocar(); } };
+$("busca").oninput = () => { tipo = "Todos"; mostrar(); };
+
+let aberto;
+$("grade").onclick = (e) => {
+  const add = e.target.closest("[data-add]"), ver = e.target.closest("[data-ver]");
+  if (add) adicionar(add.dataset.add, 1, add.closest(".item").querySelector(".figura"));
+  if (ver) {
+    aberto = achar(ver.dataset.ver);
+    $("fFoto").innerHTML = foto(aberto, true);
+    $("fNome").textContent = aberto.nome;
+    $("fTexto").textContent = aberto.texto;
+    $("fPreco").textContent = aberto.preco || "Consulte o preço pelo WhatsApp";
+    $("ficha").showModal();
+  }
+};
+$("fAdd").onclick = () => { const r = $("fAdd"); adicionar(aberto.nome, 1, r); $("ficha").close(); };
+
+// ----- Janelas, links e topo -----
+$("abrir").onclick = () => $("pedido").showModal();
+$("lista").onclick = (e) => { const b = e.target.closest("[data-d]"); if (b) mudar(b.dataset.nome, +b.dataset.d); };
+document.querySelectorAll("dialog").forEach((d) => (d.onclick = (e) => { if (e.target === d || e.target.closest("[data-fecha]")) d.close(); }));
+$("avisos").href = link(`Olá, ${LOJA.nome}! Quero receber avisos de promoções e novidades.`);
+$("flutua").href = link(`Olá, ${LOJA.nome}! Vim pelo site e quero tirar uma dúvida.`);
 $("contato").innerHTML = [LOJA.cidade, LOJA.horario, LOJA.instagram && `<a href="https://instagram.com/${LOJA.instagram}">@${LOJA.instagram}</a>`].filter(Boolean).join(" · ");
 
-$("cores").onclick = $("grade").onclick = (e) => { const b = e.target.closest("[data-nome]"); if (b) mudar(b.dataset.nome, 1); };
-$("filtros").onclick = (e) => { if (e.target.matches("button")) mostrar(e.target.textContent); };
-$("lista").onclick = (e) => { const b = e.target.closest("[data-d]"); if (b) mudar(b.dataset.nome, +b.dataset.d); };
-$("barra").onclick = () => $("pedido").showModal();
-$("fechar").onclick = () => $("pedido").close();
-$("pedido").onclick = (e) => { if (e.target === $("pedido")) $("pedido").close(); };
-mostrar("Todos");
+function rolar() {
+  $("topo").classList.toggle("solido", scrollY > 40);
+  $("flutua").classList.toggle("some", scrollY < (innerWidth < 800 ? $("produtos").offsetTop - 80 : innerHeight * .6));
+  if (!calmo && scrollY < innerHeight) $("cena").style.transform = `translateY(${scrollY * .25}px)`;
+}
+addEventListener("scroll", rolar, { passive: true });
+if (!calmo && matchMedia("(hover:hover)").matches) $("inicio").onpointermove = (e) => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  $("logo").style.transform = `perspective(700px) rotateY(${x * 28}deg) rotateX(${-y * 20}deg)`;
+};
+escolher(SABORES[0]); mostrar(); atualizar(); rolar();
