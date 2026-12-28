@@ -10,17 +10,17 @@ const LOJA = {
 // Iscas da marca. foto = embalagem; cor = fundo do painel.
 const ISCAS = [
   { nome: "Beijinho tradicional de coco", curto: "Coco", cor: "#0b62a8", foto: "img/fotos/pote-coco.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe." },
-  { nome: "Beijinho de maracujá", curto: "Maracujá", cor: "#a14f00", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "Cheiro de fruta madura na ponta do anzol." },
-  { nome: "Beijinho de bacon", curto: "Bacon", cor: "#7d2a1a", foto: "img/fotos/pote-bacon.webp", preco: "", texto: "Doce com um toque salgado." },
+  { nome: "Beijinho de maracujá", curto: "Maracujá", cor: "#a14f00", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "" },
+  { nome: "Beijinho de bacon", curto: "Bacon", cor: "#7d2a1a", foto: "img/fotos/pote-bacon.webp", preco: "", texto: "" },
   { nome: "Geleia de mocotó", curto: "Mocotó", cor: "#0b1a5e", foto: "img/fotos/geleia.webp", preco: "", texto: "Em barra, sabor coco. Corte no tamanho do seu anzol." },
 ];
 
 // Equipamentos. fotos: uma ou duas. Sem foto (fotos: []), o cartão mostra a marca e o link do site oficial.
 // preco: "" mostra "Consulte o preço"; com valor, ex.: "R$ 12,00".
 const PRODUTOS = [
-  { nome: "Carretilha Maruri Bronx BK", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/bronx-1.webp", "img/fotos/bronx-2.webp"], preco: "", texto: "Perfil baixo. Diga no pedido se você puxa com a mão direita ou esquerda." },
-  { nome: "Carretilha Albatroz Blade Tamba", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/blade-tamba-1.webp", "img/fotos/blade-tamba-2.webp"], preco: "", texto: "Perfil baixo. Diga no pedido se você puxa com a mão direita ou esquerda." },
-  { nome: "Carretilha Maruri Loki", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/loki-1.webp", "img/fotos/loki-2.webp"], preco: "", texto: "Diga no pedido se você puxa com a mão direita ou esquerda." },
+  { nome: "Carretilha Maruri Bronx BK", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/bronx-1.webp", "img/fotos/bronx-2.webp"], preco: "", texto: "Perfil baixo. Diga no pedido se quer a manivela do lado direito ou esquerdo." },
+  { nome: "Carretilha Albatroz Blade Tamba", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/blade-tamba-1.webp", "img/fotos/blade-tamba-2.webp"], preco: "", texto: "Perfil baixo. Diga no pedido se quer a manivela do lado direito ou esquerdo." },
+  { nome: "Carretilha Maruri Loki", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/loki-1.webp", "img/fotos/loki-2.webp"], preco: "", texto: "Diga no pedido se quer a manivela do lado direito ou esquerdo." },
   { nome: "Molinete Maruri Venera", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/venera-molinete-1.webp", "img/fotos/venera-molinete-2.webp"], preco: "", texto: "Diga qual peixe você procura para receber a indicação do tamanho." },
   { nome: "Molinete Albatroz Belga", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/belga-1.webp", "img/fotos/belga-2.webp"], preco: "", texto: "Quatro tamanhos e três cores. Diga qual peixe você procura para receber a indicação." },
   { nome: "Molinete Maruri Contest", tipo: "Carretilhas e molinetes", fotos: ["img/fotos/contest-1.webp", "img/fotos/contest-2.webp"], preco: "", texto: "Diga qual peixe você procura para receber a indicação do tamanho." },

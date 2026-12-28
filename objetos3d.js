@@ -65,11 +65,11 @@ export function visorAnteninha(canvas, { escuro = false } = {}) {
   let obj, rot = -.6, vel = 0, inc = .1, arr = null, esc = 0, id = 0, ant = 0, vis = false, cor = CORES_EVA[1].cor;
   const quadro = (t) => {
     id = 0; const dt = Math.min(.05, (t - ant) / 1000 || .016); ant = t;
-    if (!arr) { vel *= Math.exp(-2.2 * dt); rot += (vel + (MOV ? .35 : 0)) * dt; }
+    if (!arr) { vel *= Math.exp(-2.2 * dt); rot += (vel + .35) * dt; }
     esc += (1 - esc) * Math.min(1, dt * 9);
     if (obj) { obj.rotation.set(inc, rot + (1 - esc) * 4, 0); obj.scale.setScalar(Math.max(.01, esc)); }
     r.render(s, cam);
-    if (vis && (MOV || arr || Math.abs(vel) > .02 || esc < .995)) pedir();
+    if (vis) pedir();
   };
   const pedir = () => { if (!id && vis) id = requestAnimationFrame(quadro); };
   const medir = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w) return; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < h ? 5.6 * Math.min(1.5, h / w) : 5.6; cam.updateProjectionMatrix(); pedir(); };
@@ -80,8 +80,8 @@ export function visorAnteninha(canvas, { escuro = false } = {}) {
   new ResizeObserver(medir).observe(canvas);
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; pedir(); }).observe(canvas);
   return { r, s, cam, quadro,
-    modelo(t) { if (obj) s.remove(obj); obj = anteninha(t, cor); s.add(obj); esc = MOV ? 0 : 1; pedir(); },
-    cor(c) { cor = c; obj?.pintar(c); vel += MOV ? 4 : 0; pedir(); } };
+    modelo(t) { if (obj) s.remove(obj); obj = anteninha(t, cor); s.add(obj); esc = 0; pedir(); },
+    cor(c) { cor = c; obj?.pintar(c); vel += 4; pedir(); } };
 }
 // Liga o visor aos botões de modelo e cor
 export function montarAnteninha(raiz, opts) {

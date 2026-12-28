@@ -21,7 +21,7 @@ export function criarLago(canvas, aoTravar) {
   const foto = new T.TextureLoader().load("img/fotos/lago.webp", () => pedir()); foto.colorSpace = T.NoColorSpace;
   const RT = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 });
   const mAgua = new T.ShaderMaterial({ vertexShader: vert, depthTest: false, depthWrite: false, toneMapped: false,
-    uniforms: { foto: { value: foto }, h: { value: null }, refl: { value: RT.texture }, asp: { value: 1 }, yh: { value: 0 }, cv: { value: new T.Vector4() }, t: { value: 0 }, amb: { value: MOV ? 1 : .25 } }, fragmentShader: `
+    uniforms: { foto: { value: foto }, h: { value: null }, refl: { value: RT.texture }, asp: { value: 1 }, yh: { value: 0 }, cv: { value: new T.Vector4() }, t: { value: 0 }, amb: { value: 1 } }, fragmentShader: `
     varying vec2 v;uniform sampler2D foto,h,refl;uniform float asp,yh,t,amb;uniform vec4 cv;
     vec3 f(vec2 n){return texture2D(foto,clamp(cv.xy+n*.5*cv.zw,.001,.999)).rgb;}
     void main(){vec2 n=v*2.-1.;float y=yh-n.y;
@@ -74,7 +74,7 @@ export function criarLago(canvas, aoTravar) {
   }
 
   // ----- movimento -----
-  let prox = 0, id = 0, ant = 0, vis = true, acorda = 0;
+  let prox = 0, id = 0, ant = 0, vis = true;
   const onda = (x, z, raioO, f) => fila.push([x / LADO + .5, -z / LADO, raioO / LADO, f]);
   // Mede os quadros seguidos: se ficar lento, primeiro baixa a resolução e depois avisa para trocar pela foto
   let quadros = 0, soma = 0, nitidez = 1.75, fim = false;
@@ -87,19 +87,17 @@ export function criarLago(canvas, aoTravar) {
   }
   function passo(agora) {
     id = 0; if (fim) return; medirRitmo(agora - ant); const s = agora / 1000; ant = agora;
-    if (MOV) {
-      if (agora > prox) { onda(b3.position.x, b3.position.z, .12, .1); prox = agora + 1700; }
-      b3.position.y = .02 + Math.sin(s * 1.7) * .012; b3.rotation.z = Math.sin(s * 1.1) * .08; b3.rotation.x = b3.rotation.z * .5;
-    }
+    if (agora > prox) { onda(b3.position.x, b3.position.z, .12, .1); prox = agora + 1700; }
+    b3.position.y = .02 + Math.sin(s * 1.7) * .012; b3.rotation.z = Math.sin(s * 1.1) * .08; b3.rotation.x = b3.rotation.z * .5;
     dobrarVara(s);
     // ondas (duas etapas por quadro)
     for (let i = 0; i < 2; i++) { const g = fila.shift(); g ? mSim.uniforms.g.value.set(...g) : mSim.uniforms.g.value.set(0, 0, 1, 0); mSim.uniforms.h.value = A.texture; quad.material = mSim; r.setRenderTarget(B); r.render(cq, co); [A, B] = [B, A]; }
     // reflexo: a mesma cena espelhada na água
     r.setRenderTarget(RT); r.setClearColor(0, 0); r.clear(); r.clippingPlanes = [new T.Plane(V(0, -1, 0), 0)]; cena.scale.y = -1; r.render(cena, cam); cena.scale.y = 1;
     r.setRenderTarget(null); r.clippingPlanes = []; r.clear();
-    const u = mAgua.uniforms; u.h.value = A.texture; u.t.value = MOV ? s % 1000 : 3; quad.material = mAgua; r.render(cq, co);
+    const u = mAgua.uniforms; u.h.value = A.texture; u.t.value = s % 1000; quad.material = mAgua; r.render(cq, co);
     r.clippingPlanes = [new T.Plane(V(0, 1, 0), 0)]; r.clearDepth(); r.render(cena, cam); r.clippingPlanes = [];
-    if (vis && (MOV || agora < acorda || fila.length)) pedir();
+    pedir();
   }
   const pedir = () => { if (!id && vis && !fim) id = requestAnimationFrame(passo); };
   function medir() {
@@ -117,7 +115,7 @@ export function criarLago(canvas, aoTravar) {
   let ult = 0;
   const mexer = (e) => {
     const q = canvas.getBoundingClientRect(), nx = (e.clientX - q.left) / q.width * 2 - 1, y = yh - (1 - (e.clientY - q.top) / q.height * 2), ag = performance.now();
-    if (y < .08 || ag - ult < 34) return; ult = ag; const d = ALT / (y * TAN); if (d < LADO) { onda(nx * TAN * asp * d, -d, .1 + d * .012, e.type === "pointerdown" ? .5 : .13); acorda = ag + 3500; pedir(); }
+    if (y < .08 || ag - ult < 34) return; ult = ag; const d = ALT / (y * TAN); if (d < LADO) { onda(nx * TAN * asp * d, -d, .1 + d * .012, e.type === "pointerdown" ? .5 : .13); }
   };
   for (const ev of ["pointermove", "pointerdown"]) canvas.parentElement.addEventListener(ev, mexer);
   new ResizeObserver(medir).observe(canvas);

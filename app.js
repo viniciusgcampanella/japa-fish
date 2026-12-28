@@ -4,12 +4,6 @@ const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto] })), ...
 // "Anteninha Em V, cor amarela (sob encomenda)" (montada no site) usa a foto e os dados de "Anteninha Barão"
 const achar = (nome) => TODOS.find((p) => p.nome === nome) || (/^Anteninha .+, cor /.test(nome) ? achar("Anteninha Barão") : undefined);
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-// Movimento: respeita "reduzir animações" do aparelho, com botão no rodapé para ligar
-const REDUZ = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const MOV = !REDUZ || (() => { try { return localStorage.getItem("mov") === "1"; } catch { return false; } })();
-document.documentElement.classList.toggle("anima", MOV);
-$("#mov").hidden = !REDUZ; $("#mov").textContent = MOV ? "Parar animações" : "Ligar animações";
-$("#mov").onclick = () => { try { localStorage.setItem("mov", MOV ? "0" : "1"); } catch {} location.reload(); };
 const link = (t) => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
 const limpo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const preco = (p) => p.preco || "Consulte o preço";
@@ -51,9 +45,10 @@ function pintar() {
   const total = [...pedido.values()].reduce((a, b) => a + b, 0);
   $("#conta").textContent = total;
   $("#lista").innerHTML = [...pedido].map(([n, q]) => `<li>${achar(n).fotos[0] ? `<img src="${achar(n).fotos[0]}" alt="">` : semFoto(achar(n))}<span>${n}</span><span class="qtd"><button data-n="${n}" data-d="-1" aria-label="Diminuir ${n}">−</button><b>${q}</b><button data-n="${n}" data-d="1" aria-label="Aumentar ${n}">+</button></span></li>`).join("");
-  $("#lista").hidden = $("#enviar").hidden = !total;
+  $("#lista").hidden = $("#campoObs").hidden = $("#enviar").hidden = !total;
   $("#semItens").hidden = !!total;
-  $("#enviar").href = link(`Olá, ${LOJA.nome}! Quero fazer este pedido:\n\n${[...pedido].map(([n, q]) => `${q}x ${n}`).join("\n")}\n\nPode me passar o valor e a entrega?`);
+  const obs = $("#obs").value.trim();
+  $("#enviar").href = link(`Olá, ${LOJA.nome}! Quero fazer este pedido:\n\n${[...pedido].map(([n, q]) => `${q}x ${n}`).join("\n")}${obs ? `\n\nObservação: ${obs}` : ""}\n\nPode me passar o valor e a entrega?`);
 }
 function mudar(nome, d) {
   const q = (pedido.get(nome) || 0) + d;
@@ -64,9 +59,9 @@ function mudar(nome, d) {
 let relogio;
 function adicionar(nome) {
   mudar(nome, 1);
-  $("#aviso").innerHTML = `<span>${nome} no pedido</span><button data-abrir>Ver pedido</button>`;
+  $("#aviso").innerHTML = `<span>Adicionado: ${nome}</span><button data-abrir>Ver pedido</button>`;
   $("#aviso").classList.add("on");
-  if (MOV) $("#conta").animate([{ scale: 1 }, { scale: 1.6 }, { scale: 1 }], 350);
+  $("#conta").animate([{ scale: 1 }, { scale: 1.6 }, { scale: 1 }], 350);
   clearTimeout(relogio); relogio = setTimeout(() => $("#aviso").classList.remove("on"), 4000);
 }
 
@@ -86,6 +81,8 @@ function ver(nome) {
   $("#ficha").showModal();
 }
 $("#fAdd").onclick = () => { $("#ficha").close(); adicionar(aberto.nome); };
+$("#obs").addEventListener("input", pintar);
+$("#verProdutos").onclick = () => $("#iscas").scrollIntoView();
 $("#abrir").onclick = () => $("#pedido").showModal();
 
 document.addEventListener("click", (e) => {
@@ -96,7 +93,7 @@ document.addEventListener("click", (e) => {
   if (d.add) adicionar(d.add);
   if (d.ver) ver(d.ver);
   if (d.foto) verFoto(+d.foto);
-  if (d.tipo) { tipo = d.tipo; $("#busca").value = ""; MOV && document.startViewTransition ? document.startViewTransition(listar) : listar(); }
+  if (d.tipo) { tipo = d.tipo; $("#busca").value = ""; document.startViewTransition ? document.startViewTransition(listar) : listar(); }
   if (d.n) { const { n, d: passo } = d; mudar(n, +passo); ($(`#lista [data-n="${n}"][data-d="${passo}"]`) || $("#pedido .fechar")).focus(); }
   if ("fecha" in d) b.closest("dialog").close();
   if ("abrir" in d) $("#pedido").showModal();
