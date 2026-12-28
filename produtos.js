@@ -15,7 +15,7 @@ const ISCAS = [
   { linha: "Beijinho", nome: "Beijinho de maracujá", curto: "Maracujá", cor: "#a14f00", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
   { linha: "Beijinho Turbinado e geleia", nome: "Beijinho Turbinado de maracujá", curto: "Turbinado Maracujá", cor: "#4a1470", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
   { linha: "Beijinho Turbinado e geleia", nome: "Beijinho Turbinado de coco", curto: "Turbinado Coco", cor: "#064a2c", foto: "img/fotos/pote-coco.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
-  { linha: "Beijinho Turbinado e geleia", nome: "Geleia de mocotó", curto: "Mocotó", cor: "#0b1a5e", foto: "img/fotos/geleia.webp", preco: "", texto: "Em barra, sabor coco. Corte no tamanho do seu anzol." },
+  { linha: "Beijinho Turbinado e geleia", nome: "Geleia de mocotó", curto: "Mocotó", cor: "#0b1a5e", foto: "img/fotos/geleia.webp", preco: "", texto: "Coco, leite condensado ou canela: escreva o sabor na observação do pedido." },
 ];
 
 // Equipamentos. fotos: uma ou duas. Sem foto (fotos: []), o cartão mostra a marca e o link do site oficial.
