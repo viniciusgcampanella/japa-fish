@@ -16,6 +16,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#ffffff">
+<script>
+// Modo claro ou escuro: o que a pessoa escolheu ou, na primeira visita, o do aparelho
+let tema; try { tema = localStorage.getItem("tema"); } catch {}
+document.documentElement.dataset.tema = tema || (matchMedia("(prefers-color-scheme:dark)").matches ? "escuro" : "claro");
+</script>
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" as="image" href="img/fotos/lago.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,8 +32,9 @@
 <header class="topo">
   <div class="miolo">
     <a class="marca" href="#inicio"><img src="img/logo.webp" width="52" height="57" alt="">Japa Fish</a>
-    <form class="busca" id="formBusca" role="search"><input type="search" id="busca" placeholder="O que você procura?" aria-label="Buscar produtos"><button>Buscar</button></form>
+    <form class="busca" id="formBusca" role="search"><input type="search" id="busca" placeholder="Ex.: carretilha" aria-label="Buscar produtos"><button>Buscar</button></form>
     <nav aria-label="Principal"><a href="#iscas">Iscas</a><a href="#equipamentos">Equipamentos</a><a href="#anteninha">Anteninhas</a><a href="#comprar">Como comprar</a></nav>
+    <button class="tema" id="tema"><svg class="lua" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.7 8.7 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9 9.8 9.8 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9z"/></svg><svg class="sol" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
     <button class="carrinho" id="abrir">Pedido <b id="conta">0</b></button>
   </div>
 </header>

@@ -4,6 +4,17 @@ const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto] })), ...
 // "Anteninha Em V, cor amarela, miçanga vermelha (sob encomenda)" (montada no site) usa a foto e os dados de "Anteninha Barão"
 const achar = (nome) => TODOS.find((p) => p.nome === nome) || (/^Anteninha .+, cor /.test(nome) ? achar("Anteninha Barão") : undefined);
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// Modo claro e escuro
+const pintarTema = () => {
+  const escuro = document.documentElement.dataset.tema === "escuro";
+  $("#tema").title = escuro ? "Usar modo claro" : "Usar modo escuro"; $("#tema").setAttribute("aria-label", $("#tema").title);
+  $("meta[name=theme-color]").content = escuro ? "#0a1124" : "#ffffff";
+};
+$("#tema").onclick = () => {
+  const t = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
+  document.documentElement.dataset.tema = t; try { localStorage.setItem("tema", t); } catch {} pintarTema();
+};
+pintarTema();
 const link = (t) => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
 const limpo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const preco = (p) => p.preco || "Consulte o preço";
