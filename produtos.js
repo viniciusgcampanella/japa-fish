@@ -7,12 +7,15 @@ const LOJA = {
   horario: "",               // ex.: "Segunda a sábado, 9h às 18h"
 };
 
-// Iscas da marca. foto = embalagem; cor = fundo do painel.
+// Iscas da marca. linha = fileira em que aparece; foto = embalagem; cor = fundo do painel.
 const ISCAS = [
-  { nome: "Beijinho tradicional de coco", curto: "Coco", cor: "#0b62a8", foto: "img/fotos/pote-coco.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe." },
-  { nome: "Beijinho de maracujá", curto: "Maracujá", cor: "#a14f00", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "" },
-  { nome: "Beijinho de bacon", curto: "Bacon", cor: "#7d2a1a", foto: "img/fotos/pote-bacon.webp", preco: "", texto: "" },
-  { nome: "Geleia de mocotó", curto: "Mocotó", cor: "#0b1a5e", foto: "img/fotos/geleia.webp", preco: "", texto: "Em barra, sabor coco. Corte no tamanho do seu anzol." },
+  { linha: "Beijinho", nome: "Beijinho de goiaba", curto: "Goiaba", cor: "#9c2440", foto: "img/fotos/pote-goiaba.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
+  { linha: "Beijinho", nome: "Beijinho de Ninho", curto: "Ninho", cor: "#0b62a8", foto: "img/fotos/pote-ninho.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
+  { linha: "Beijinho", nome: "Beijinho de banana e mel", curto: "Banana e mel", cor: "#7a4a00", foto: "img/fotos/pote-banana-mel.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
+  { linha: "Beijinho", nome: "Beijinho de maracujá", curto: "Maracujá", cor: "#a14f00", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
+  { linha: "Beijinho Turbinado e geleia", nome: "Beijinho Turbinado de maracujá", curto: "Turbinado Maracujá", cor: "#4a1470", foto: "img/fotos/pote-maracuja.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
+  { linha: "Beijinho Turbinado e geleia", nome: "Beijinho Turbinado de coco", curto: "Turbinado Coco", cor: "#064a2c", foto: "img/fotos/pote-coco.webp", preco: "", texto: "Isca pronta, para todos os tipos de peixe. Pote com 14 unidades." },
+  { linha: "Beijinho Turbinado e geleia", nome: "Geleia de mocotó", curto: "Mocotó", cor: "#0b1a5e", foto: "img/fotos/geleia.webp", preco: "", texto: "Em barra, sabor coco. Corte no tamanho do seu anzol." },
 ];
 
 // Equipamentos. fotos: uma ou duas. Sem foto (fotos: []), o cartão mostra a marca e o link do site oficial.

@@ -25,11 +25,15 @@ const cartao = (p) => `<article class="cartao">
   <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}">${p.fotos[0] ? `<img src="${p.fotos[0]}" alt="" loading="lazy">` : semFoto(p)}${p.fotos[1] ? `<img class="outra" src="${p.fotos[1]}" alt="" loading="lazy">` : ""}</button>
   <h3>${p.nome}</h3><p class="preco">${preco(p)}</p>
   <button class="botao" data-add="${p.nome}" aria-label="Adicionar ${p.nome}">Adicionar</button></article>`;
-$("#paineis").innerHTML = ISCAS.map((i) => `<article class="painel" style="--cor:${i.cor}"><img class="ing" src="${i.foto}" alt="Embalagem: ${i.nome}">
-  <button class="abre" aria-label="Mostrar ${i.nome}"></button><div class="conteudo"><h3>${i.curto}</h3><div class="mais"><div><p>${i.nome}. ${i.texto}</p><p class="valor">${preco(i)}</p><button class="botao" data-add="${i.nome}">Adicionar</button></div></div></div></article>`).join("");
-const paineis = $$(".painel"), abrirPainel = (n) => paineis.forEach((p, i) => { p.classList.toggle("on", i === n); $(".abre", p).setAttribute("aria-expanded", i === n); });
+const painel = (i) => `<article class="painel" style="--cor:${i.cor}"><img class="ing" src="${i.foto}" alt="Embalagem: ${i.nome}">
+  <button class="abre" aria-label="Mostrar ${i.nome}"></button><div class="conteudo"><h3>${i.curto}</h3><div class="mais"><div><p>${i.nome}. ${i.texto}</p><p class="valor">${preco(i)}</p><button class="botao" data-add="${i.nome}">Adicionar</button></div></div></div></article>`;
+$("#linhas").innerHTML = [...new Set(ISCAS.map((i) => i.linha))].map((l) => `<h3 class="linha">${l}</h3><div class="paineis">${ISCAS.filter((i) => i.linha === l).map(painel).join("")}</div>`).join("");
+// Em cada fileira, um painel fica aberto
+$$(".paineis").forEach((fileira) => {
+const paineis = [...fileira.children], abrirPainel = (n) => paineis.forEach((p, i) => { p.classList.toggle("on", i === n); $(".abre", p).setAttribute("aria-expanded", i === n); });
 paineis.forEach((p, i) => { $(".abre", p).onclick = () => abrirPainel(i); p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") abrirPainel(i); }); });
 abrirPainel(0);
+});
 $("#categorias").innerHTML = CATEGORIAS.map((c, i) => `<a href="#${i ? "equipamentos" : "iscas"}" ${i ? `data-tipo="${c.nome}"` : ""}><img src="${c.foto}" alt="">${c.nome}</a>`).join("");
 $("#filtros").innerHTML = ["Todos", ...CATEGORIAS.slice(1).map((c) => c.nome)].map((t) => `<button data-tipo="${t}">${t}</button>`).join("");
 
