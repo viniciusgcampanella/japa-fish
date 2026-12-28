@@ -1,7 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto, i.detalhe].filter(Boolean) })), ...PRODUTOS];
-// "Anteninha Em V, cor amarela" (montada no site) usa a foto e os dados de "Anteninha Barão"
+const TODOS = [...ISCAS.map((i) => ({ ...i, isca: true, fotos: [i.foto] })), ...PRODUTOS];
+// "Anteninha Em V, cor amarela (sob encomenda)" (montada no site) usa a foto e os dados de "Anteninha Barão"
 const achar = (nome) => TODOS.find((p) => p.nome === nome) || (/^Anteninha .+, cor /.test(nome) ? achar("Anteninha Barão") : undefined);
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Movimento: respeita "reduzir animações" do aparelho, com botão no rodapé para ligar
@@ -17,10 +17,10 @@ const preco = (p) => p.preco || "Consulte o preço";
 // ----- Vitrine -----
 const semFoto = (p) => `<span class="sem-foto"><b>${p.marca || LOJA.nome}</b></span>`;
 const cartao = (p) => `<article class="cartao">
-  <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}">${p.fotos[0] ? `<img src="${p.isca && p.detalhe ? p.detalhe : p.fotos[0]}" alt="" loading="lazy">` : semFoto(p)}${p.isca && p.detalhe ? `<img class="pote" src="${p.foto}" alt="" loading="lazy">` : p.fotos[1] ? `<img class="outra" src="${p.fotos[1]}" alt="" loading="lazy">` : ""}</button>
+  <button class="foto" data-ver="${p.nome}" aria-label="Ver ${p.nome}">${p.fotos[0] ? `<img src="${p.fotos[0]}" alt="" loading="lazy">` : semFoto(p)}${p.fotos[1] ? `<img class="outra" src="${p.fotos[1]}" alt="" loading="lazy">` : ""}</button>
   <h3>${p.nome}</h3><p class="preco">${preco(p)}</p>
   <button class="botao" data-add="${p.nome}" aria-label="Adicionar ${p.nome}">Adicionar</button></article>`;
-$("#paineis").innerHTML = ISCAS.map((i) => `<article class="painel" style="--cor:${i.cor}"><img class="ing" src="${i.detalhe || i.foto}" alt=""><img class="pote" src="${i.foto}" alt="Embalagem: ${i.nome}">
+$("#paineis").innerHTML = ISCAS.map((i) => `<article class="painel" style="--cor:${i.cor}"><img class="ing" src="${i.foto}" alt="Embalagem: ${i.nome}">
   <button class="abre" aria-label="Mostrar ${i.nome}"></button><div class="conteudo"><h3>${i.curto}</h3><div class="mais"><div><p>${i.nome}. ${i.texto}</p><p class="valor">${preco(i)}</p><button class="botao" data-add="${i.nome}">Adicionar</button></div></div></div></article>`).join("");
 const paineis = $$(".painel"), abrirPainel = (n) => paineis.forEach((p, i) => { p.classList.toggle("on", i === n); $(".abre", p).setAttribute("aria-expanded", i === n); });
 paineis.forEach((p, i) => { $(".abre", p).onclick = () => abrirPainel(i); p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") abrirPainel(i); }); });

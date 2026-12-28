@@ -51,7 +51,7 @@ function anteninhaSimples() {
   $("[data-cores]", r).innerHTML = CORES_EVA.map((a) => `<button style="--c:${a.cor}" aria-label="${a.nome}"></button>`).join("");
   $$("[data-modelos] button", r).forEach((b, i) => (b.onclick = () => { m = i; tudo(); }));
   $$("[data-cores] button", r).forEach((b, i) => (b.onclick = () => { c = i; tudo(); }));
-  $("[data-addant]", r).onclick = () => adicionar(`Anteninha ${$("[data-escolha]", r).textContent}`, 1, "img/fotos/anteninha-1.webp"); tudo();
+  $("[data-addant]", r).onclick = () => adicionar(`Anteninha ${$("[data-escolha]", r).textContent} (sob encomenda)`); tudo();
 }
 if (LEVE) { ficarLeve(); anteninhaSimples(); }
 else try {

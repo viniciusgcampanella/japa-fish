@@ -44,12 +44,12 @@ a{color:var(--azul)}button,input{font:inherit;color:inherit}button{cursor:pointe
 .categorias a:hover img{box-shadow:0 0 0 4px var(--isca)}
 
 .sub{margin-top:8px;color:var(--cinza)}
+.encomenda{width:max-content;margin-top:12px;padding:6px 14px;border-radius:8px;background:var(--isca);color:var(--marinho);font-weight:700}
 .iscas{padding:8px 0 24px}
 .paineis{display:flex;gap:10px;height:560px;margin-top:28px}
 .painel{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:20px;background:var(--cor);color:#fff;transition:flex .6s cubic-bezier(.2,.8,.2,1)}.painel.on{flex:3.2}
-.painel .ing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.painel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 30%,var(--cor) 78%)}
-.painel .pote{position:absolute;z-index:1;right:24px;top:24px;width:190px;border-radius:14px;border:4px solid #fff;opacity:0;transform:translateY(30px) rotate(6deg);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}.painel.on .pote{opacity:1;transform:rotate(3deg)}
+.painel .ing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 0}
+.painel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 46%,var(--cor) 80%)}
 .abre{position:absolute;inset:0;z-index:2;border:0;background:none;border-radius:20px}.abre:focus-visible{outline-color:var(--isca);outline-offset:-6px}
 .conteudo{position:absolute;z-index:3;left:20px;right:20px;bottom:24px;pointer-events:none}
 .painel h3{font-size:clamp(.95rem,1.85vw,1.6rem);font-stretch:112%;font-weight:800;line-height:1.05;white-space:nowrap;transform-origin:0 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.painel.on h3{transform:scale(1.7)}
@@ -63,8 +63,7 @@ a{color:var(--azul)}button,input{font:inherit;color:inherit}button{cursor:pointe
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .foto:hover img:first-child{transform:scale(1.04)}
 .foto .outra{position:absolute;inset:0;opacity:0;transition:opacity .35s}@media(hover:hover){.foto:hover .outra{opacity:1}}
-.foto .pote{position:absolute;right:10px;bottom:10px;width:42%;height:auto;aspect-ratio:4/5;border-radius:10px;border:3px solid #fff}
-.foto,#lista img{box-shadow:inset 0 0 0 1px var(--linha)}.foto img,#lista img{mix-blend-mode:multiply}.foto .pote{mix-blend-mode:normal}.foto .outra{mix-blend-mode:normal}
+.foto,#lista img{box-shadow:inset 0 0 0 1px var(--linha)}.foto img,#lista img{mix-blend-mode:multiply}.foto .outra{mix-blend-mode:normal}
 .sem-foto{display:grid;place-items:center;width:100%;height:100%;aspect-ratio:1;background:#0b1a5e;color:#fff;font-size:clamp(1.7rem,3.4vw,2.7rem);font-stretch:112%}#lista .sem-foto{width:64px;height:64px;border-radius:10px;font-size:.95rem}#fMarca{height:100%}#fMarca:empty{display:none}#fMarca .sem-foto{font-size:3rem}
 .preco{color:var(--cinza);margin:4px 0 14px}.cartao .botao{margin-top:auto;width:100%}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -89,7 +88,7 @@ a{color:var(--azul)}button,input{font:inherit;color:inherit}button{cursor:pointe
 footer{border-top:1px solid var(--linha);padding:28px 0 100px}
 footer .miolo{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}footer .nota{margin-left:auto}.mov{min-height:44px;padding:0 16px;border:1px solid #b9c6d6;border-radius:10px;background:#fff;font-weight:600}
 #contato{display:flex;flex-wrap:wrap;gap:4px 28px}#contato a{display:inline-block;padding:8px 0;font-weight:600}
-.zap{position:fixed;z-index:9;right:20px;bottom:20px;min-height:54px;padding:0 24px;display:flex;align-items:center;border-radius:12px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 16px #0b1a5e40}.zap:hover{background:#096637}
+.zap{position:fixed;z-index:9;right:16px;bottom:16px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:#fff;box-shadow:0 4px 16px #0b1a5e40}.zap:hover{background:#096637}
 .aviso{position:fixed;z-index:11;left:50%;bottom:88px;translate:-50% 20px;width:max-content;max-width:calc(100% - 32px);padding:10px 10px 10px 20px;display:flex;align-items:center;gap:16px;border-radius:12px;background:var(--marinho);color:#fff;font-weight:600;opacity:0;visibility:hidden;transition:.2s}
 .aviso.on{opacity:1;visibility:visible;translate:-50% 0}
 .aviso button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--isca);color:var(--marinho);font-weight:700;white-space:nowrap}
@@ -121,15 +120,15 @@ html{scroll-padding-top:136px}.miolo{width:calc(100% - 32px)}
 .frase{top:26px;max-width:none;right:0}.frase h1{font-size:clamp(1.9rem,9.6vw,3.2rem)}.frase p{font-size:1.15rem;margin:10px 0 16px;max-width:17em}.frase .botao{min-height:54px;padding-inline:26px}
 .moeda{--t:94px;top:160px}
 .paineis{height:auto;margin:20px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;gap:12px}
-.painel,.painel.on{flex:0 0 80%;height:470px;scroll-snap-align:start}.abre{display:none}.painel .pote{opacity:1;transform:rotate(3deg);width:138px;right:18px;top:18px}
-.painel h3,.painel.on h3{font-size:2.1rem;transform:none}.mais{grid-template-rows:1fr;opacity:1;visibility:visible}.mais p{width:auto}.conteudo{left:20px;right:20px;bottom:20px}.painel::after{background:linear-gradient(#0000 22%,var(--cor) 62%)}
+.painel,.painel.on{flex:0 0 80%;height:470px;scroll-snap-align:start}.abre{display:none}
+.painel h3,.painel.on h3{font-size:2.1rem;transform:none}.mais{grid-template-rows:1fr;opacity:1;visibility:visible}.mais p{width:auto}.conteudo{left:20px;right:20px;bottom:20px}.painel::after{background:linear-gradient(#0000 40%,var(--cor) 68%)}
 .antena .miolo{grid-template-columns:1fr;gap:0;padding-bottom:44px}.visor canvas{height:360px}.visor img{margin:28px 0}
 .categorias{grid-template-columns:repeat(3,1fr);gap:22px 12px;padding:28px 0 36px;font-size:1rem}.categorias img{width:92px}
 .bloco{padding-top:36px}
 .grade{grid-template-columns:1fr 1fr;gap:28px 14px;margin-top:20px}.cartao .botao{padding-inline:8px}.cartao h3{font-size:1.08rem}.preco{font-size:1rem}
 .filtros{gap:8px}.filtros button{padding:0 14px;font-size:1.02rem}
 .comprar{grid-template-columns:1fr;padding-bottom:48px}.comprar img{height:340px}
-footer .nota{margin-left:0}.zap{right:16px;bottom:16px}
+footer .nota{margin-left:0}
 .ficha[open]{grid-template-columns:1fr}.ficha{max-height:92dvh}#fFoto,#fMarca .sem-foto{aspect-ratio:4/3}.ficha-texto{padding:22px 22px 26px}.ficha-texto .botao{width:100%}}
 html:not(.anima) :is(.painel,.painel *,.foto img){transition:none}
 ::view-transition-group(*){animation-duration:.35s}

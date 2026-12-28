@@ -8,9 +8,9 @@ Site de demonstração, com pedido pelo WhatsApp. Não precisa de instalação, 
 
 ## Fotos
 
-- `beijinho-pote.webp` e `geleia.webp`: fotos reais da marca.
+- `pote-*.webp` e `geleia.webp`: fotos reais da marca. Nos potes, a cor das bolinhas foi ajustada no computador para diferenciar os sabores.
 - Maruri e Pinnacle: fotos do botão "Baixar fotos" das páginas de produto em https://maruri.com.br.
 - Barão (`anteninha-barao`, `arremesso`, `cevadeira`, `tilapia`): pacote "Zip de fotos" de http://boiasbarao.com.br.
 - Albatroz (`blade-tamba`, `belga`, `comander`, `caixa`): botão "Baixar fotos" das páginas de produto em https://www.albatrozfishing.com.br.
 - `anteninha-1` e as do montador: imagens geradas em 3D.
-- Coco, maracujá, bacon e lago: ilustrativas, do Unsplash (https://unsplash.com/license).
+- Lago: ilustrativa, do Unsplash (https://unsplash.com/license).

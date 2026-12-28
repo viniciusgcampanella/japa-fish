@@ -40,7 +40,7 @@ export function criarLago(canvas, aoTravar) {
   const cena = new T.Scene();
   new T.TextureLoader().load("img/fotos/lago.webp", (t) => { t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace; const p = new T.PMREMGenerator(r); cena.environment = p.fromEquirectangular(t).texture; cena.environmentIntensity = 1.5; p.dispose(); t.dispose(); pedir(); });
   const sol = new T.DirectionalLight("#ffc27a", 4.2); sol.position.set(-4, 2.2, -5); const ceu = new T.DirectionalLight("#a9c8ee", 1.5); ceu.position.set(1.5, 5, 6); cena.add(sol, ceu);
-  const b3 = new T.Group(), corpo = boia(); corpo.scale.setScalar(.135); b3.add(corpo); cena.add(b3);
+  const b3 = new T.Group(), corpo = boia(); corpo.scale.setScalar(.12); b3.add(corpo); cena.add(b3);
   // vara
   const SEG = 72, RAD = 12, gv = new T.BufferGeometry(), pv = new Float32Array((SEG + 1) * (RAD + 1) * 3), nv = new Float32Array(pv.length), cv = new Float32Array(pv.length), idx = [];
   for (let i = 0; i < SEG; i++) for (let j = 0; j < RAD; j++) { const a = i * (RAD + 1) + j, c = a + RAD + 1; idx.push(a, c, a + 1, c, c + 1, a + 1); }
@@ -68,7 +68,7 @@ export function criarLago(canvas, aoTravar) {
     gv.attributes.position.needsUpdate = gv.attributes.normal.needsUpdate = true;
     const L = gl.attributes.position; let o = 0; cur.getPoint(0, p); L.setXYZ(o++, p.x, p.y - .06, p.z);
     for (const a of aneis) { const { u, R } = a.userData; cur.getPoint(u, p); cur.getTangent(u, fr); bi.crossVectors(fr, up).normalize(); n.crossVectors(bi, fr); a.position.copy(p).addScaledVector(n, -R - raio(u)); a.quaternion.setFromUnitVectors(V(0, 0, 1), fr); L.setXYZ(o++, a.position.x, a.position.y, a.position.z); }
-    const ini = aneis[aneis.length - 1].position, fim = V(0, .235, 0).applyQuaternion(b3.quaternion).add(b3.position), barr = .34;
+    const ini = aneis[aneis.length - 1].position, fim = V(0, .59, 0).applyQuaternion(b3.quaternion).add(b3.position), barr = .34;
     for (let i = 0; o < L.count; i++, o++) { const k = i / (NL - 2 + 0), q = Math.min(1, k); L.setXYZ(o, ini.x + (fim.x - ini.x) * q, ini.y + (fim.y - ini.y) * q - Math.sin(q * Math.PI) * barr * (1 - .3 * q), ini.z + (fim.z - ini.z) * q); }
     L.needsUpdate = true;
   }

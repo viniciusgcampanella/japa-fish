@@ -1,4 +1,4 @@
-// Objetos 3D: boia, anteninhas, pote de beijinho e barra de geleia.
+// Objetos 3D: boia e anteninhas.
 import * as T from "./lib/three.module.min.js";
 import { RoomEnvironment } from "./lib/RoomEnvironment.js";
 export { T };
@@ -17,17 +17,20 @@ export function graos() { // relevo de EVA / massa de coco
 export function ambiente(r) { const p = new T.PMREMGenerator(r), e = p.fromScene(new RoomEnvironment(), .04).texture; p.dispose(); return e; }
 const metal = (cor = "#c9ced6", rough = .22) => new T.MeshStandardMaterial({ color: cor, metalness: 1, roughness: rough });
 const lathe = (pts, mat, seg = 64) => new T.Mesh(new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), seg), mat);
-const arco = (r, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [Math.max(0, Math.cos(t) * r), Math.sin(t) * r]; });
 const cilindro = (a, b, r, mat) => { const d = b.clone().sub(a), m = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 12), mat); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return m; };
 
-// Boia de plástico brilhante, raio 1
+// Boia de arremesso: corpo vermelho e amarelo, haste branca e ponta preta. A água fica em y = 0.
 export function boia() {
-  const g = new T.Group(), H = Math.PI / 2;
-  const p = (cor) => new T.MeshPhysicalMaterial({ color: cor, roughness: .32, clearcoat: 1, clearcoatRoughness: .08 });
-  g.add(lathe(arco(1, .05, H), p("#c4140f")), lathe([[0, -1], ...arco(1, -H, -.05)], p("#eceae2")));
-  g.add(lathe([[.998, -.05], [1.02, -.035], [1.02, .035], [.998, .05]], p("#1a1a1c")));
-  g.add(lathe([[0, 1.62], [.1, 1.6], [.13, 1.52], [.13, 1.02], [.24, .96]], p("#d8d5cc"), 32), lathe([[.24, -.96], [.12, -1.04], [.12, -1.4], [0, -1.42]], p("#c4140f"), 32));
-  const a = new T.Mesh(new T.TorusGeometry(.09, .022, 10, 24), metal()); a.position.y = 1.68; g.add(a);
+  const g = new T.Group();
+  const p = (cor) => new T.MeshPhysicalMaterial({ color: cor, roughness: .42, clearcoat: .6, clearcoatRoughness: .25 });
+  const verm = p("#f01c10"), amar = p("#e6f000"), preto = p("#141416"), haste = p("#f1efe8");
+  g.add(lathe([[.3, -1.75], [.44, -1.3], [.66, -.5], [.8, .2], [.84, .5]], amar));
+  g.add(lathe([[.17, -2.5], [.26, -1.75], [.3, -1.72]], preto, 32));
+  g.add(lathe([[.84, .72], [.82, 1.05], [.7, 1.6], [.52, 2.15], [.4, 2.42], [.3, 2.52], [.13, 2.56]], verm));
+  g.add(lathe([[.84, .5], [.855, .51], [.855, .57], [.84, .58]], preto), lathe([[.84, .58], [.84, .64]], amar), lathe([[.84, .64], [.855, .65], [.855, .71], [.84, .72]], preto));
+  g.add(lathe([[.12, 2.5], [.12, 4.75], [.08, 4.8], [0, 4.8]], haste, 24));
+  g.add(lathe([[.12, 3.2], [.25, 3.24], [.3, 3.34], [.3, 4.16], [.25, 4.26], [.12, 4.3]], verm, 32));
+  const a = new T.Mesh(new T.TorusGeometry(.09, .025, 10, 24), metal()); a.position.y = 4.87; g.add(a);
   return g;
 }
 
@@ -92,6 +95,6 @@ export function montarAnteninha(raiz, opts) {
   };
   $$("[data-modelos] button", raiz).forEach((b, i) => (b.onclick = () => { m = ANTENINHAS[i]; v.modelo(m.id); pinta(); }));
   $$("[data-cores] button", raiz).forEach((b, i) => (b.onclick = () => { c = CORES_EVA[i]; v.cor(c.cor); pinta(); }));
-  $("[data-addant]", raiz).onclick = () => adicionar(`Anteninha ${m.nome}, cor ${c.nome.toLowerCase()}`, 1, "img/fotos/anteninha-1.webp");
+  $("[data-addant]", raiz).onclick = () => adicionar(`Anteninha ${m.nome}, cor ${c.nome.toLowerCase()} (sob encomenda)`);
   v.modelo(m.id); pinta(); return v;
 }
