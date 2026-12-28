@@ -3,114 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Japa Fish | Beijinho e geleia de mocotó para pesca</title>
-<meta name="description" content="Beijinho e geleia de mocotó para pesca, em vários sabores, e equipamentos para a pescaria. Monte o pedido e envie pelo WhatsApp.">
+<title>Japa Fish | Iscas e artigos para pesca</title>
+<meta name="description" content="Beijinho e geleia de mocotó para pesca, carretilhas, varas, anzóis e boias. Monte o pedido e envie pelo WhatsApp.">
 <!-- Demonstração: apague a linha abaixo quando o site for oficial -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#071142">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" as="image" href="img/fotos/lago.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Kanit:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topo" id="topo">
-  <a class="marca" href="#inicio"><img src="img/logo.webp" width="44" height="48" alt="">Japa Fish</a>
-  <nav aria-label="Principal">
-    <a href="#beijinhos">Nossas iscas</a>
-    <a href="#produtos">Produtos</a>
-    <a href="#pedir">Como pedir</a>
-  </nav>
-  <button class="carrinho" id="abrir">Pedido <b id="conta">0</b></button>
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio"><img src="img/logo.webp" width="52" height="57" alt="">Japa Fish</a>
+    <form class="busca" id="formBusca" role="search"><input type="search" id="busca" placeholder="O que você procura?" aria-label="Buscar produtos"><button>Buscar</button></form>
+    <nav aria-label="Principal"><a href="#iscas">Iscas</a><a href="#equipamentos">Equipamentos</a><a href="#comprar">Como comprar</a></nav>
+    <button class="carrinho" id="abrir">Pedido <b id="conta">0</b></button>
+  </div>
 </header>
 
-<main>
-<section class="hero" id="inicio">
-  <div class="cena" id="cena"></div>
-  <canvas id="agua" aria-hidden="true"></canvas>
-  <div class="hero-texto">
-    <h1>Bora molhar a linha?</h1>
-    <p>Beijinho e geleia de mocotó que são doces de verdade, feitos para o peixe. Escolha o sabor e feche no WhatsApp.</p>
-    <a class="botao" href="#beijinhos">Escolher meu sabor</a>
+<main id="inicio">
+<section class="miolo capa">
+  <div class="capa-texto">
+    <h1>Iscas da casa e tudo para a sua pescaria</h1>
+    <p>Escolha os produtos e envie o pedido pelo WhatsApp.</p>
+    <a class="botao" href="#iscas">Ver as iscas</a>
   </div>
-  <img class="logo" id="logo" src="img/logo.webp" width="510" height="556" alt="Logo Japa Fish, iscas e artigos para pesca, com um tambaqui">
-  <div class="jogo">
-    <button class="arremesso" id="arremesso"><span id="forca"></span><em id="rotulo">Segure para arremessar</em></button>
-    <p id="dica" role="status">Solte a linha no lago e veja qual sabor fisga.</p>
-  </div>
+  <img class="logo" src="img/logo.webp" width="510" height="556" alt="Logo Japa Fish, iscas e artigos para pesca">
 </section>
 
-<section class="beijinhos" id="beijinhos">
+<nav class="miolo categorias" id="categorias" aria-label="Categorias"></nav>
+
+<section class="faixa" id="iscas">
   <div class="miolo">
-    <div class="palco" id="palco"></div>
-    <div class="escolha">
-      <h2>Doce para fisgar</h2>
-      <div class="linhas" id="linhas" role="group" aria-label="Escolha a isca"></div>
-      <div class="sabores" id="sabores" role="group" aria-label="Escolha o sabor"></div>
-      <div class="compra">
-        <span class="qtd"><button id="menos" aria-label="Diminuir quantidade">−</button><b id="qtd" aria-live="polite">1</b><button id="mais" aria-label="Aumentar quantidade">+</button></span>
-        <button class="botao" id="addSabor"></button>
-      </div>
-      <p class="nota" id="notaLinha"></p>
-      <p class="nota"><a id="outros" target="_blank" rel="noopener">Perguntar sobre outros sabores</a></p>
-    </div>
+    <h2>Iscas Japa Fish</h2>
+    <p class="sub">Feitas pela própria loja. São para o peixe: impróprias para consumo humano.</p>
+    <div class="grade quatro" id="gradeIscas"></div>
   </div>
 </section>
 
-<section class="produtos" id="produtos">
-  <div class="miolo">
-    <div class="cabeca">
-      <h2>Monte a sua tralha</h2>
-      <input type="search" id="busca" placeholder="Buscar: vara, boia, anzol" aria-label="Buscar produtos">
-    </div>
-    <div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div>
-    <div class="grade" id="grade"></div>
-    <p class="vazio" id="vazio" hidden>Não achamos esse item aqui. <a id="perguntar" target="_blank" rel="noopener">Pergunte no WhatsApp</a>.</p>
-    <p class="nota">Fotos ilustrativas dos equipamentos.</p>
-  </div>
+<section class="miolo bloco" id="equipamentos">
+  <h2>Equipamentos</h2>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar equipamentos"></div>
+  <div class="grade" id="grade"></div>
+  <p class="vazio" id="vazio" hidden>Não achamos esse produto aqui. <a id="perguntar" target="_blank" rel="noopener">Pergunte no WhatsApp</a></p>
+  <p class="nota">Fotos ilustrativas. O modelo é confirmado no WhatsApp.</p>
 </section>
 
-<section class="pedir" id="pedir">
-  <img src="img/fotos/pescador.webp" alt="Pescador com a vara curvada ao pôr do sol" loading="lazy">
-  <div class="pedir-texto">
-    <h2>Do site para a beira do lago</h2>
+<section class="miolo comprar" id="comprar">
+  <img src="img/fotos/pescador.webp" width="1200" height="1798" alt="Pescador com a vara curvada ao pôr do sol" loading="lazy">
+  <div>
+    <h2>Como comprar</h2>
     <ol>
-      <li><strong>Escolha</strong>Adicione os sabores e produtos ao pedido.</li>
-      <li><strong>Envie</strong>O WhatsApp abre com a lista já escrita.</li>
-      <li><strong>Combine</strong>Preço, pagamento e entrega são acertados na conversa.</li>
+      <li><strong>Escolha os produtos</strong>Toque em "Adicionar" no que você quer.</li>
+      <li><strong>Envie o pedido</strong>O WhatsApp abre com a lista já escrita.</li>
+      <li><strong>Combine com a loja</strong>Preço, pagamento e entrega são acertados na conversa.</li>
     </ol>
-    <a class="botao" id="avisos" target="_blank" rel="noopener">Receber promoções no WhatsApp</a>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="miolo">
-    <span class="marca">Japa Fish</span>
-    <p id="contato"></p>
-    <p class="nota">Site de demonstração. Equipamentos e suas fotos são exemplos.</p>
-  </div>
-</footer>
+<footer><div class="miolo"><img src="img/logo.webp" width="72" height="78" alt="" loading="lazy"><p id="contato"></p><p class="nota">Site de demonstração.</p></div></footer>
 
-<a class="flutua" id="flutua" target="_blank" rel="noopener">Falar no WhatsApp</a>
+<a class="zap" id="zap" target="_blank" rel="noopener">WhatsApp</a>
+<div class="aviso" id="aviso" role="status"></div>
 
 <dialog class="gaveta" id="pedido" aria-labelledby="tit">
   <div class="cab"><h2 id="tit">Seu pedido</h2><button class="fechar" data-fecha aria-label="Fechar pedido">×</button></div>
   <ul id="lista"></ul>
   <div id="semItens"><p>Seu pedido está vazio.</p><button class="botao" data-fecha>Ver produtos</button></div>
-  <a class="botao" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+  <a class="botao verde" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
 </dialog>
 
 <dialog class="ficha" id="ficha" aria-labelledby="fNome">
   <button class="fechar" data-fecha aria-label="Fechar">×</button>
-  <div class="figura" id="fFoto"></div>
+  <div class="ficha-fotos"><img id="fFoto" alt=""><div id="fMini"></div></div>
   <div class="ficha-texto"><h2 id="fNome"></h2><p id="fTexto"></p><p class="preco" id="fPreco"></p><button class="botao" id="fAdd">Adicionar ao pedido</button></div>
 </dialog>
 
 <script src="produtos.js"></script>
 <script src="app.js"></script>
-<script src="pescaria.js"></script>
 </body>
 </html>
