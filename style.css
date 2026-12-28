@@ -39,6 +39,7 @@ a{color:var(--azul)}button,input{font:inherit;color:inherit}button{cursor:pointe
 .lago>.miolo{position:relative;height:100%;pointer-events:none}.lago>.miolo :is(a,button){pointer-events:auto}
 .frase{position:absolute;left:0;top:13%;max-width:min(720px,62%)}
 .frase h1{font-size:clamp(2.6rem,6vw,5.2rem);font-stretch:116%;line-height:.98}.frase p{font-size:1.35rem;margin:18px 0 26px;max-width:24em}.frase .botao{min-height:58px;font-size:1.2rem;padding-inline:32px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}.rede{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 20px;border:2px solid #ffffff80;border-radius:10px;background:#07114299;color:#fff;font-size:1.1rem;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}.rede:hover{background:#071142d9;border-color:#fff}.rede:focus-visible{outline-color:var(--isca)}
 .moeda{--t:clamp(104px,min(14vw,40svh - 160px),190px);--e:calc(var(--t)*.022);position:absolute;left:0;bottom:24px;width:var(--t);height:calc(var(--t)*1.09);padding:0;border:0;background:none;perspective:calc(var(--t)*3.4);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.moeda:active{cursor:grabbing}.lago .moeda *{pointer-events:none}
 .disco{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}.disco i,.disco img{position:absolute;inset:0;width:100%;height:100%}.disco i{border-radius:50%;background:#0a1647;inset:.6%;width:98.8%;height:98.8%}
 .disco img{backface-visibility:hidden;transform:translateZ(calc(var(--e) + 1px))}.disco .verso{transform:rotateY(180deg) translateZ(calc(var(--e) + 1px))}
@@ -131,6 +132,7 @@ html{scroll-padding-top:136px}.miolo{width:calc(100% - 32px)}
 .topo .miolo{flex-wrap:wrap;gap:8px 12px;padding:8px 0 10px}.marca img{width:42px}.carrinho{margin-left:auto}.busca{order:3;flex:1 0 70%;max-width:none}.tema{order:4;width:52px;height:52px;margin:0}
 .lago{height:600px}.sombra{background:linear-gradient(#071142b3,#07114200 62%)}
 .frase{top:26px;max-width:none;right:0}.frase h1{font-size:clamp(1.9rem,9.6vw,3.2rem)}.frase p{font-size:1.15rem;margin:10px 0 16px;max-width:17em}.frase .botao{min-height:54px;padding-inline:26px}
+.acoes .botao{margin-right:calc(100% - 200px)}.rede{width:52px;min-height:52px;padding:0}.rede span{display:none}
 .moeda{--t:94px;left:auto;right:0;bottom:auto;top:160px}
 .paineis{height:auto;margin:20px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;gap:12px}
 .painel,.painel.on{flex:0 0 80%;height:470px;scroll-snap-align:start}.abre{display:none}
